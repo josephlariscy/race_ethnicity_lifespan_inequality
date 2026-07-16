@@ -6,13 +6,16 @@ options(scipen = 999)  # remove scientific notation for mx and qx series
 
 # Data are imported directly from the NCHS FTP. They are stored as .xlsx files.
 install.packages("curl")
+install.packages("readxl")
+install.packages("remotes")  # enables install_github()
 library(curl)
 library(readxl)
+library(remotes)
 
 # LifeIneq package
 # This package contains the ineq() function to calculate e-dagger.
 # https://rdrr.io/github/alysonvanraalte/LifeIneq/f/vignettes/intro_to_lifeineq.Rmd
-remotes::install_github("alysonvanraalte/LifeIneq")
+install_github("alysonvanraalte/LifeIneq")
 library(LifeIneq)
 
 
@@ -1233,21 +1236,6 @@ abline(v = Thresh_M_2019_NHW, lty = 2)
 
 
 
-# Plots ----
-
-plot(F_2019_API$x, F_2019_API$dx, type = "l", main = "Women")
-lines(F_2019_IND$x, F_2019_IND$dx, type = "l", col = "red")
-lines(F_2019_HIS$x, F_2019_HIS$dx, type = "l", col = "blue")
-lines(F_2019_NHB$x, F_2019_NHB$dx, type = "l", col = "green")
-lines(F_2019_NHW$x, F_2019_NHW$dx, type = "l", col = "orange")
-
-plot(M_2019_API$x, M_2019_API$dx, type = "l", main = "Men")
-lines(M_2019_IND$x, M_2019_IND$dx, type = "l", col = "red")
-lines(M_2019_HIS$x, M_2019_HIS$dx, type = "l", col = "blue")
-lines(M_2019_NHB$x, M_2019_NHB$dx, type = "l", col = "green")
-lines(M_2019_NHW$x, M_2019_NHW$dx, type = "l", col = "orange")
-
-
 
 ############################## 2020 life tables ############################## 
 
@@ -2103,7 +2091,7 @@ abline(v = Thresh_M_2020_NHB, lty = 2)
 
 ## Life table for American Indian men, 2020 ----
 
-url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/70-19/Table08.xlsx"
+url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/71-01/Table08.xlsx"
 destfile <- "Table08.xlsx"
 curl_download(url, destfile)
 M_2020_IND <- read_excel(destfile, 
