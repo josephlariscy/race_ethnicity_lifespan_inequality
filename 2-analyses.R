@@ -240,13 +240,124 @@ table1_gt <- table1 |>
   # Helpful source for changing line colors within body of table:
   # https://adrumm.quarto.pub/basic-gt-styling-reference/
 
+table1_gt
+
 table1_gt |> 
   gtsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/table1.png")
+
+
 
 # Decomposition analyses
 
 # I use the Andreev and Shkolnikov Excel spreadsheet to decompose differences
-# in lifespan variability. Then I use ChatGPT to provide the DemoDecomp() code
-# to complete this step in R. I'll confirm that the values match.
+# in lifespan variability. I use the DemoDecomp() package in R.
 
 
+# The input for the first decomposition will be mx columns in 2019, by sex.
+
+mx_F_2019_NHB <- F_2019_NHB[, c("mx")]
+mx_F_2019_NHB <- mx_F_2019_NHB$mx
+mx_F_2019_NHB
+#colnames(mx_F_2019_NHB) <- "nMx"
+
+mx_F_2019_NHW <- F_2019_NHW[, c("mx")]
+mx_F_2019_NHW <- mx_F_2019_NHW$mx
+mx_F_2019_NHW
+#colnames(mx_F_2019_NHW) <- "nMx"
+
+
+install.packages("DemoDecomp")
+library(DemoDecomp)
+remotes::install_github("timriffe/DemoTools")
+  # DemoTools isn't on CRAN, I have to download from Tim Riffe's GitHub
+library(DemoTools)
+
+dims <- dim(mx_F_2019_NHW)
+
+# Define function
+edag.fun <- function(mx) {
+  lt <- lt_single_mx(nMx = mx, age = 0:110)
+  
+  edag <- ineq(age = lt$Age,
+               dx = lt$dx,
+               lx = lt$lx,
+               ex = lt$ex,
+               method = 'edag')
+  }
+
+edag.fun(mx_F_2019_NHW)
+
+contrib_F_NHB_NHW <- stepwise_replacement(func = edag.fun,
+                                pars1 = mx_F_2019_NHB,
+                                pars2 = mx_F_2019_NHW,
+                                symmetrical = TRUE,
+                                direction = "up")
+
+
+edagger.frommx <- function(mx =  mx,age, sex=NULL, ax = NULL){
+  n   <- c(diff(age))
+  n <- c(n,n[length(n)])
+  
+  if (is.null(ax)) {
+    ax <- 0.5 * n
+    ax[length(ax)] <- if (mx[length(mx)] == 0) 0.5 else 1/mx[length(mx)]
+    
+    if(!is.null(sex)){
+      if (n[2] == 4) {
+        if (sex == 1) {
+          if (mx[1] >= 0.107) {
+            ax[1] <- 0.33
+            ax[2] <- 1.352
+          }
+          else {
+            ax[1] <- 0.045 + 2.684 * mx[1]
+            ax[2] <- 1.651 - 2.816 * mx[1]
+          }
+        }
+        if (sex == 2) {
+          if (mx[1] >= 0.107) {
+            ax[1] <- 0.35
+            ax[2] <- 1.361
+          }
+          else {
+            ax[1] <- 0.053 + 2.8 * mx[1]
+            ax[2] <- 1.522 - 1.518 * mx[1]
+          }
+        }
+      }
+    }
+  }
+  
+  qx          <- (n * mx)/(1 + (n - ax) * mx)
+  qx          <- c(qx[-(length(qx))], 1)
+  qx[qx > 1] <- 1
+  
+  px <- 1 - qx
+  lx <- cumprod(c(1, px))
+  dx <- -diff(lx)
+  lxpn <- lx[-1]
+  Lxpn <- n * lxpn + dx * ax
+  Lx <- c(Lxpn[-length(Lxpn)], lxpn[length(lxpn)]/mx[length(mx)])
+  Tx <- rev(cumsum(rev(Lx)))
+  lx <- lx[1:length(age)]
+  ex <- Tx/lx
+  ex[is.na(ex)] <- 0
+  ex[length(ex)] <- if (ex[length(ex)] == 0) 0 else ax[length(ex)]
+  
+  v        <- (ax*c(ex[-1L],0) + (1-ax)*ex)
+  v[length(ex)] <- ex[length(ex)]
+  v <- dx*v
+  e.dagger <- rev(cumsum(rev(v)))/lx
+  
+  return(e.dagger[1])
+}
+
+
+contrib_F_NHB_NHW <- stepwise_replacement(func = edagger.frommx,
+                                          pars1 = mx_F_2019_NHW,
+                                          pars2 = mx_F_2019_NHB,
+                                          age = 10:110)
+contrib_F_NHB_NHW
+
+plot(contrib_F_NHB_NHW, type = "l")
+abline(h = 0, col = "red", lwd = 2, lty = "dashed")
