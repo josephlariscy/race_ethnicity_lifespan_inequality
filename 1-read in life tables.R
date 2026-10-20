@@ -1,5 +1,5 @@
 # This program imports 2019 and 2020 life table data for five racial/ethnic
-# populations.
+# populations. Life tables are read directly from the NCHS ftp page.
 
 
 options(scipen = 999)  # remove scientific notation for mx and qx series
