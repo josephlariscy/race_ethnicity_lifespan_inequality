@@ -275,9 +275,9 @@ decomp_F_API_NHW_5yr <- decomp_F_API_NHW_5yr |>
   mutate(F_API_NHW_ratio = F_API_mx / F_NHW_mx)
 
 
-decomp_F_API_NHW_5yr <- data.frame(cbind(decomp_F_API_NHW_5yr, num = seq(1,24,1)))
-# I add row numbers because ggplot was reordering bars when I used age_group as
-# the x axis.
+decomp_F_API_NHW_5yr <- data.frame(cbind(decomp_F_API_NHW_5yr, num = seq(1, 24, 1)))
+  # I add row numbers because ggplot was reordering bars when I used age_group
+  # as the x axis.
 
 # Bar chart of decomposition
 windows(width = 10, height = 6.5)
@@ -315,3 +315,184 @@ F_API_NHW_ratio <- ggplot(decomp_F_API_NHW_5yr, aes(x = num, y = F_API_NHW_ratio
         panel.grid.minor = element_blank())
 ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/F_API_NHW_ratio.png")
 
+
+# Indian and white females
+contrib_F_IND_NHW <- stepwise_replacement(func = edagger.frommx,
+                                          pars1 = mx_F_2019_NHW,
+                                          pars2 = mx_F_2019_IND,
+                                          symmetrical = TRUE,
+                                          direction = "down",
+                                          age = 0:110)
+contrib_F_IND_NHW
+barplot(contrib_F_IND_NHW)
+
+decomp_F_IND_NHW <- cbind(age = seq(from = 0, to = 110, by = 1),
+                          contrib_F_IND_NHW, 
+                          F_IND_dx = F_2019_IND$dx, F_IND_Lx = F_2019_IND$Lx,
+                          F_NHW_dx = F_2019_NHW$dx, F_NHW_Lx = F_2019_NHW$Lx)
+decomp_F_IND_NHW <- data.frame(decomp_F_IND_NHW)
+
+# combine single-year ages into 0, 1-4, and then five-year age groups
+decomp_F_IND_NHW_5yr <- decomp_F_IND_NHW |>
+  mutate(
+    age_group = case_when(
+      age == 0 ~ "0",
+      age >= 1 & age <= 4 ~ "1-4",
+      TRUE ~ paste0(5 * floor(age / 5), "-", 5 * floor(age / 5) + 4),
+    )
+  )
+
+decomp_F_IND_NHW_5yr <- decomp_F_IND_NHW_5yr |>
+  summarise(contrib_F_IND_NHW = sum(contrib_F_IND_NHW),
+            F_IND_dx = sum(F_IND_dx),
+            F_IND_Lx = sum(F_IND_Lx),
+            F_NHW_dx = sum(F_NHW_dx),
+            F_NHW_Lx = sum(F_NHW_Lx),
+            .by = age_group)
+
+decomp_F_IND_NHW_5yr <- decomp_F_IND_NHW_5yr |>
+  mutate(age_group = replace_values(age_group, "110-114" ~ "110"))
+
+# Calculate mortality rates and rate ratios from the age groups
+decomp_F_IND_NHW_5yr <- decomp_F_IND_NHW_5yr |>
+  mutate(F_IND_mx = F_IND_dx / F_IND_Lx,
+         F_NHW_mx = F_NHW_dx / F_NHW_Lx) |>
+  mutate(F_IND_NHW_ratio = F_IND_mx / F_NHW_mx)
+
+
+decomp_F_IND_NHW_5yr <- data.frame(cbind(decomp_F_IND_NHW_5yr, num = seq(1, 24, 1)))
+  # I add row numbers because ggplot was reordering bars when I used age_group
+  # as the x axis.
+
+# Bar chart of decomposition
+windows(width = 10, height = 6.5)
+F_IND_NHW_decomp <- ggplot(decomp_F_IND_NHW_5yr, aes(x = num, y = contrib_F_IND_NHW)) + 
+  geom_bar(stat = "identity") +
+  geom_hline(yintercept = 0) +
+  scale_x_continuous(breaks = 1:24, labels = age.lbl) +
+  xlab(expression(bold("Age group"))) +
+  ylab(expression(bold("Age contribution to AI/AN-white diff. in lifespan inequality"))) +
+  theme_bw() +
+  theme(text = element_text(family = "serif"),
+        axis.title = element_text(size = 14),
+        axis.text.y = element_text(color = "black", size = 14),
+        axis.text.x = element_text(color = "black", size = 14, angle = 45,
+                                   vjust = 1, hjust = 1),
+        panel.grid.major = element_blank(),
+        panel.grid.minor = element_blank())
+ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/F_IND_NHW_decomp.png")
+
+# Rate ratios in five-year groups
+windows(width = 10, height = 6.5)
+F_IND_NHW_ratio <- ggplot(decomp_F_IND_NHW_5yr, aes(x = num, y = F_IND_NHW_ratio)) + 
+  geom_line(color = "#500000", size = 1) +
+  geom_hline(yintercept = 1) +
+  xlab(expression(bold("Age"))) +
+  ylab(expression(bold("AI/AN-white mortality rate ratio"))) +
+  scale_x_continuous(breaks = 1:24, labels = age.lbl) +
+  theme_bw() +
+  theme(text = element_text(family = "serif"),
+        axis.title = element_text(size = 20),
+        axis.text.y = element_text(color = "black", size = 20),
+        axis.text.x = element_text(color = "black", size = 20, angle = 45,
+                                   vjust = 1, hjust = 1),
+        panel.grid.major = element_blank(),
+        panel.grid.minor = element_blank())
+ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/F_IND_NHW_ratio.png")
+
+
+# Hispanic and white females
+contrib_F_HIS_NHW <- stepwise_replacement(func = edagger.frommx,
+                                          pars1 = mx_F_2019_NHW,
+                                          pars2 = mx_F_2019_HIS,
+                                          symmetrical = TRUE,
+                                          direction = "down",
+                                          age = 0:110)
+contrib_F_HIS_NHW
+barplot(contrib_F_HIS_NHW)
+
+decomp_F_HIS_NHW <- cbind(age = seq(from = 0, to = 110, by = 1),
+                          contrib_F_HIS_NHW, 
+                          F_HIS_dx = F_2019_HIS$dx, F_HIS_Lx = F_2019_HIS$Lx,
+                          F_NHW_dx = F_2019_NHW$dx, F_NHW_Lx = F_2019_NHW$Lx)
+decomp_F_HIS_NHW <- data.frame(decomp_F_HIS_NHW)
+
+# combine single-year ages into 0, 1-4, and then five-year age groups
+decomp_F_HIS_NHW_5yr <- decomp_F_HIS_NHW |>
+  mutate(
+    age_group = case_when(
+      age == 0 ~ "0",
+      age >= 1 & age <= 4 ~ "1-4",
+      TRUE ~ paste0(5 * floor(age / 5), "-", 5 * floor(age / 5) + 4),
+    )
+  )
+
+decomp_F_HIS_NHW_5yr <- decomp_F_HIS_NHW_5yr |>
+  summarise(contrib_F_HIS_NHW = sum(contrib_F_HIS_NHW),
+            F_HIS_dx = sum(F_HIS_dx),
+            F_HIS_Lx = sum(F_HIS_Lx),
+            F_NHW_dx = sum(F_NHW_dx),
+            F_NHW_Lx = sum(F_NHW_Lx),
+            .by = age_group)
+
+decomp_F_HIS_NHW_5yr <- decomp_F_HIS_NHW_5yr |>
+  mutate(age_group = replace_values(age_group, "110-114" ~ "110"))
+
+# Calculate mortality rates and rate ratios from the age groups
+decomp_F_HIS_NHW_5yr <- decomp_F_HIS_NHW_5yr |>
+  mutate(F_HIS_mx = F_HIS_dx / F_HIS_Lx,
+         F_NHW_mx = F_NHW_dx / F_NHW_Lx) |>
+  mutate(F_HIS_NHW_ratio = F_HIS_mx / F_NHW_mx)
+
+
+decomp_F_HIS_NHW_5yr <- data.frame(cbind(decomp_F_HIS_NHW_5yr, num = seq(1, 24, 1)))
+# I add row numbers because ggplot was reordering bars when I used age_group
+# as the x axis.
+
+# Bar chart of decomposition
+windows(width = 10, height = 6.5)
+F_HIS_NHW_decomp <- ggplot(decomp_F_HIS_NHW_5yr, aes(x = num, y = contrib_F_HIS_NHW)) + 
+  geom_bar(stat = "identity") +
+  geom_hline(yintercept = 0) +
+  scale_x_continuous(breaks = 1:24, labels = age.lbl) +
+  xlab(expression(bold("Age group"))) +
+  ylab(expression(bold("Age contribution to Hispanic-white diff. in lifespan inequality"))) +
+  theme_bw() +
+  theme(text = element_text(family = "serif"),
+        axis.title = element_text(size = 14),
+        axis.text.y = element_text(color = "black", size = 14),
+        axis.text.x = element_text(color = "black", size = 14, angle = 45,
+                                   vjust = 1, hjust = 1),
+        panel.grid.major = element_blank(),
+        panel.grid.minor = element_blank())
+ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/F_HIS_NHW_decomp.png")
+
+# Rate ratios in five-year groups
+windows(width = 10, height = 6.5)
+F_HIS_NHW_ratio <- ggplot(decomp_F_HIS_NHW_5yr, aes(x = num, y = F_HIS_NHW_ratio)) + 
+  geom_line(color = "#500000", size = 1) +
+  geom_hline(yintercept = 1) +
+  xlab(expression(bold("Age"))) +
+  ylab(expression(bold("Hispanic-white mortality rate ratio"))) +
+  scale_x_continuous(breaks = 1:24, labels = age.lbl) +
+  theme_bw() +
+  theme(text = element_text(family = "serif"),
+        axis.title = element_text(size = 20),
+        axis.text.y = element_text(color = "black", size = 20),
+        axis.text.x = element_text(color = "black", size = 20, angle = 45,
+                                   vjust = 1, hjust = 1),
+        panel.grid.major = element_blank(),
+        panel.grid.minor = element_blank())
+ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/F_HIS_NHW_ratio.png")
+
+# Combined chart: Hispanic-white
+#coeff <- 1
+ggplot(decomp_F_HIS_NHW_5yr, aes(x = num)) +
+  geom_col(aes(y = contrib_F_HIS_NHW)) +
+  geom_line(aes( y = F_HIS_NHW_ratio - 1)) +
+  geom_hline(yintercept = 0) +
+  scale_y_continuous(
+    name = "Age contribution to Hispanic-white 
+diff. in lifespan inequality (bars)",
+    sec.axis = sec_axis(~. + 1, name = "Hispanic-white mortality rate ratio (line)")
+  )
