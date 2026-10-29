@@ -28,8 +28,10 @@ covid_decomp_F_API <- data.frame(covid_decomp_F_API)
 ggplot(data = covid_decomp_F_API, aes(y = contrib_F_API, x = age)) +
   geom_col()
 
-F_API_young <- sum(covid_decomp_F_API$contrib_F_API[covid_decomp_F_API$age <= 85])
-F_API_old   <- sum(covid_decomp_F_API$contrib_F_API[covid_decomp_F_API$age >= 86])
+F_API_thresh <- covid_decomp_F_API$age[covid_decomp_F_API$contrib_F_API < 0 & covid_decomp_F_API$age > 50][1]
+F_API_thresh
+F_API_young <- sum(covid_decomp_F_API$contrib_F_API[covid_decomp_F_API$age < F_API_thresh])
+F_API_old   <- sum(covid_decomp_F_API$contrib_F_API[covid_decomp_F_API$age >= F_API_thresh])
 round(F_API_young, 2)
 round(F_API_old, 2)
 round(F_API_young + F_API_old, 2)
@@ -49,8 +51,10 @@ covid_decomp_F_HIS <- cbind(age = seq(from = 0, to = 110, by = 1),
                             contrib_F_HIS)
 covid_decomp_F_HIS <- data.frame(covid_decomp_F_HIS)
 
-F_HIS_young <- sum(covid_decomp_F_HIS$contrib_F_HIS[covid_decomp_F_HIS$age <= 81])
-F_HIS_old   <- sum(covid_decomp_F_HIS$contrib_F_HIS[covid_decomp_F_HIS$age >= 82])
+F_HIS_thresh <- covid_decomp_F_HIS$age[covid_decomp_F_HIS$contrib_F_HIS < 0 & covid_decomp_F_HIS$age > 50][1]
+F_HIS_thresh
+F_HIS_young <- sum(covid_decomp_F_HIS$contrib_F_HIS[covid_decomp_F_HIS$age < F_HIS_thresh])
+F_HIS_old   <- sum(covid_decomp_F_HIS$contrib_F_HIS[covid_decomp_F_HIS$age >= F_HIS_thresh])
 round(F_HIS_young, 2)
 round(F_HIS_old, 2)
 round(F_HIS_young + F_HIS_old, 2)
@@ -70,8 +74,10 @@ covid_decomp_F_NHW <- cbind(age = seq(from = 0, to = 110, by = 1),
                             contrib_F_NHW)
 covid_decomp_F_NHW <- data.frame(covid_decomp_F_NHW)
 
-F_NHW_young <- sum(covid_decomp_F_NHW$contrib_F_NHW[covid_decomp_F_NHW$age <= 79])
-F_NHW_old   <- sum(covid_decomp_F_NHW$contrib_F_NHW[covid_decomp_F_NHW$age >= 80])
+F_NHW_thresh <- covid_decomp_F_NHW$age[covid_decomp_F_NHW$contrib_F_NHW < 0 & covid_decomp_F_NHW$age > 50][1]
+F_NHW_thresh
+F_NHW_young <- sum(covid_decomp_F_NHW$contrib_F_NHW[covid_decomp_F_NHW$age < F_NHW_thresh])
+F_NHW_old   <- sum(covid_decomp_F_NHW$contrib_F_NHW[covid_decomp_F_NHW$age >= F_NHW_thresh])
 round(F_NHW_young, 2)
 round(F_NHW_old, 2)
 round(F_NHW_young + F_NHW_old, 2)
@@ -91,8 +97,10 @@ covid_decomp_F_NHB <- cbind(age = seq(from = 0, to = 110, by = 1),
                             contrib_F_NHB)
 covid_decomp_F_NHB <- data.frame(covid_decomp_F_NHB)
 
-F_NHB_young <- sum(covid_decomp_F_NHB$contrib_F_NHB[covid_decomp_F_NHB$age <= 74])
-F_NHB_old   <- sum(covid_decomp_F_NHB$contrib_F_NHB[covid_decomp_F_NHB$age >= 75])
+F_NHB_thresh <- covid_decomp_F_NHB$age[covid_decomp_F_NHB$contrib_F_NHB < 0 & covid_decomp_F_NHB$age > 50][1]
+F_NHB_thresh
+F_NHB_young <- sum(covid_decomp_F_NHB$contrib_F_NHB[covid_decomp_F_NHB$age < F_NHB_thresh])
+F_NHB_old   <- sum(covid_decomp_F_NHB$contrib_F_NHB[covid_decomp_F_NHB$age >= F_NHB_thresh])
 round(F_NHB_young, 2)
 round(F_NHB_old, 2)
 round(F_NHB_young + F_NHB_old, 2)
@@ -112,8 +120,10 @@ covid_decomp_F_IND <- cbind(age = seq(from = 0, to = 110, by = 1),
                             contrib_F_IND)
 covid_decomp_F_IND <- data.frame(covid_decomp_F_IND)
 
-F_IND_young <- sum(covid_decomp_F_IND$contrib_F_IND[covid_decomp_F_IND$age <= 70])
-F_IND_old   <- sum(covid_decomp_F_IND$contrib_F_IND[covid_decomp_F_IND$age >= 71])
+F_IND_thresh <- covid_decomp_F_IND$age[covid_decomp_F_IND$contrib_F_IND < 0 & covid_decomp_F_IND$age > 50][1]
+F_IND_thresh
+F_IND_young <- sum(covid_decomp_F_IND$contrib_F_IND[covid_decomp_F_IND$age < F_IND_thresh])
+F_IND_old   <- sum(covid_decomp_F_IND$contrib_F_IND[covid_decomp_F_IND$age >= F_IND_thresh])
 round(F_IND_young, 2)
 round(F_IND_old, 2)
 round(F_IND_young + F_IND_old, 2)
@@ -135,8 +145,10 @@ covid_decomp_M_API <- cbind(age = seq(from = 0, to = 110, by = 1),
                             contrib_M_API)
 covid_decomp_M_API <- data.frame(covid_decomp_M_API)
 
-M_API_young <- sum(covid_decomp_M_API$contrib_M_API[covid_decomp_M_API$age <= 81])
-M_API_old   <- sum(covid_decomp_M_API$contrib_M_API[covid_decomp_M_API$age >= 82])
+M_API_thresh <- covid_decomp_M_API$age[covid_decomp_M_API$contrib_M_API < 0 & covid_decomp_M_API$age > 50][1]
+M_API_thresh
+M_API_young <- sum(covid_decomp_M_API$contrib_M_API[covid_decomp_M_API$age < M_API_thresh])
+M_API_old   <- sum(covid_decomp_M_API$contrib_M_API[covid_decomp_M_API$age >= M_API_thresh])
 round(M_API_young, 2)
 round(M_API_old, 2)
 round(M_API_young + M_API_old, 2)
@@ -156,8 +168,10 @@ covid_decomp_M_HIS <- cbind(age = seq(from = 0, to = 110, by = 1),
                             contrib_M_HIS)
 covid_decomp_M_HIS <- data.frame(covid_decomp_M_HIS)
 
-M_HIS_young <- sum(covid_decomp_M_HIS$contrib_M_HIS[covid_decomp_M_HIS$age <= 75])
-M_HIS_old   <- sum(covid_decomp_M_HIS$contrib_M_HIS[covid_decomp_M_HIS$age >= 76])
+M_HIS_thresh <- covid_decomp_M_HIS$age[covid_decomp_M_HIS$contrib_M_HIS < 0 & covid_decomp_M_HIS$age > 50][1]
+M_HIS_thresh
+M_HIS_young <- sum(covid_decomp_M_HIS$contrib_M_HIS[covid_decomp_M_HIS$age < M_HIS_thresh])
+M_HIS_old   <- sum(covid_decomp_M_HIS$contrib_M_HIS[covid_decomp_M_HIS$age >= M_HIS_thresh])
 round(M_HIS_young, 2)
 round(M_HIS_old, 2)
 round(M_HIS_young + M_HIS_old, 2)
@@ -177,8 +191,10 @@ covid_decomp_M_NHW <- cbind(age = seq(from = 0, to = 110, by = 1),
                             contrib_M_NHW)
 covid_decomp_M_NHW <- data.frame(covid_decomp_M_NHW)
 
-M_NHW_young <- sum(covid_decomp_M_NHW$contrib_M_NHW[covid_decomp_M_NHW$age <= 74])
-M_NHW_old   <- sum(covid_decomp_M_NHW$contrib_M_NHW[covid_decomp_M_NHW$age >= 75])
+M_NHW_thresh <- covid_decomp_M_NHW$age[covid_decomp_M_NHW$contrib_M_NHW < 0 & covid_decomp_M_NHW$age > 50][1]
+M_NHW_thresh
+M_NHW_young <- sum(covid_decomp_M_NHW$contrib_M_NHW[covid_decomp_M_NHW$age < M_NHW_thresh])
+M_NHW_old   <- sum(covid_decomp_M_NHW$contrib_M_NHW[covid_decomp_M_NHW$age >= M_NHW_thresh])
 round(M_NHW_young, 2)
 round(M_NHW_old, 2)
 round(M_NHW_young + M_NHW_old, 2)
@@ -198,8 +214,10 @@ covid_decomp_M_NHB <- cbind(age = seq(from = 0, to = 110, by = 1),
                             contrib_M_NHB)
 covid_decomp_M_NHB <- data.frame(covid_decomp_M_NHB)
 
-M_NHB_young <- sum(covid_decomp_M_NHB$contrib_M_NHB[covid_decomp_M_NHB$age <= 66])
-M_NHB_old   <- sum(covid_decomp_M_NHB$contrib_M_NHB[covid_decomp_M_NHB$age >= 67])
+M_NHB_thresh <- covid_decomp_M_NHB$age[covid_decomp_M_NHB$contrib_M_NHB < 0 & covid_decomp_M_NHB$age > 50][1]
+M_NHB_thresh
+M_NHB_young <- sum(covid_decomp_M_NHB$contrib_M_NHB[covid_decomp_M_NHB$age < M_NHB_thresh])
+M_NHB_old   <- sum(covid_decomp_M_NHB$contrib_M_NHB[covid_decomp_M_NHB$age >= M_NHB_thresh])
 round(M_NHB_young, 2)
 round(M_NHB_old, 2)
 round(M_NHB_young + M_NHB_old, 2)
@@ -219,8 +237,10 @@ covid_decomp_M_IND <- cbind(age = seq(from = 0, to = 110, by = 1),
                             contrib_M_IND)
 covid_decomp_M_IND <- data.frame(covid_decomp_M_IND)
 
-M_IND_young <- sum(covid_decomp_M_IND$contrib_M_IND[covid_decomp_M_IND$age <= 61])
-M_IND_old   <- sum(covid_decomp_M_IND$contrib_M_IND[covid_decomp_M_IND$age >= 62])
+M_IND_thresh <- covid_decomp_M_IND$age[covid_decomp_M_IND$contrib_M_IND < 0 & covid_decomp_M_IND$age > 50][1]
+M_IND_thresh
+M_IND_young <- sum(covid_decomp_M_IND$contrib_M_IND[covid_decomp_M_IND$age < M_IND_thresh])
+M_IND_old   <- sum(covid_decomp_M_IND$contrib_M_IND[covid_decomp_M_IND$age >= M_IND_thresh])
 round(M_IND_young, 2)
 round(M_IND_old, 2)
 round(M_IND_young + M_IND_old, 2)
@@ -235,7 +255,7 @@ round(M_IND_young + M_IND_old, 2)
 
 
 F_re <- c("NH Asian", "Hispanic", "NH white", "NH black", "NH AI/AN")
-F_threshold <- c(86, 82, 80, 75, 71)
+F_threshold <- c(F_API_thresh, F_HIS_thresh,F_NHW_thresh,F_NHB_thresh,F_IND_thresh)
 F_young <- c(F_API_young, F_HIS_young, F_NHW_young, F_NHB_young, F_IND_young)
 F_old <- c(F_API_old, F_HIS_old, F_NHW_old, F_NHB_old, F_IND_old)
 F_offset_wide <- data.frame(F_re, F_threshold, F_young, F_old)
@@ -254,7 +274,7 @@ F_offset_long <- F_offset_wide |>
 # Change F_old values to absolute value
 F_offset_long$value <- abs(F_offset_long$value)
 
-install.packages("forcats")
+#install.packages("forcats")
 library(forcats)
 F_offset_long$bar = fct_relevel(F_offset_long$bar, "F_blank", "F_young", "F_old")
 
@@ -262,8 +282,8 @@ F_offset_long$bar = fct_relevel(F_offset_long$bar, "F_blank", "F_young", "F_old"
 # This code moves the bar labels to the left and right of the bars
 F_offset_long <- F_offset_long |>
   mutate(my_hjust = case_when(
-    bar == "F_young" & value < 0.9 ~ 1.5,
-    bar == "F_young" & value >= 0.9 ~ 2,
+    bar == "F_young" & value < 0.6 ~ 1.6,
+    bar == "F_young" & value >= 0.6 ~ 2.1,
     bar == "F_old" ~ -0.2))
 
 # Order the racial/ethnic groups, not in alphabetical order
@@ -305,7 +325,8 @@ p3 <- ggplot(F_offset_long, aes(fill = bar, color = bar, y = F_re, x = value)) +
     axis.text.y = element_text(color = "black", size = 12),
     axis.text.x = element_text(color = "black", size = 12),
     panel.grid.major = element_blank(),
-    panel.grid.minor = element_blank()) +
+    panel.grid.minor = element_blank(),
+    panel.border = element_rect(colour = "black", fill = NA)) +
   annotate("segment", x = F_threshold[F_re=="NH AI/AN"], 
            xend = F_threshold[F_re=="NH AI/AN"], 
            y = 0, yend = "NH AI/AN") +
@@ -324,6 +345,7 @@ p3 <- ggplot(F_offset_long, aes(fill = bar, color = bar, y = F_re, x = value)) +
   annotate("text", x = -Inf, y = Inf, hjust = -0.2, vjust = 1.8, 
            label = "Females", size = 6, fontface = "bold", family = "serif")
 
+p3
 
 # Source for stacked bar: https://r-graph-gallery.com/48-grouped-barplot-with-ggplot2
 
@@ -332,7 +354,7 @@ p3 <- ggplot(F_offset_long, aes(fill = bar, color = bar, y = F_re, x = value)) +
 # Figure for males
 
 M_re <- c("NH Asian", "Hispanic", "NH white", "NH black", "NH AI/AN")
-M_threshold <- c(82, 76, 75, 67, 62)
+M_threshold <- c(M_API_thresh,M_HIS_thresh,M_NHW_thresh,M_NHB_thresh,M_IND_thresh)
 M_young <- c(M_API_young, M_HIS_young, M_NHW_young, M_NHB_young, M_IND_young)
 M_old <- c(M_API_old, M_HIS_old, M_NHW_old, M_NHB_old, M_IND_old)
 M_offset_wide <- data.frame(M_re, M_threshold, M_young, M_old)
@@ -351,7 +373,7 @@ M_offset_long <- M_offset_wide |>
 # Change M_old values to absolute value
 M_offset_long$value <- abs(M_offset_long$value)
 
-install.packages("forcats")
+#install.packages("forcats")
 library(forcats)
 M_offset_long$bar = fct_relevel(M_offset_long$bar, "M_blank", "M_young", "M_old")
 
@@ -402,7 +424,8 @@ p4 <- ggplot(M_offset_long, aes(fill = bar, color = bar, y = M_re, x = value)) +
     axis.text.y = element_text(color = "black", size = 12),
     axis.text.x = element_text(color = "black", size = 12),
     panel.grid.major = element_blank(),
-    panel.grid.minor = element_blank()) +
+    panel.grid.minor = element_blank(),
+    panel.border = element_rect(colour = "black", fill = NA)) +
   annotate("segment", x = M_threshold[M_re=="NH AI/AN"], 
            xend = M_threshold[M_re=="NH AI/AN"], 
            y = 0, yend = "NH AI/AN") +
@@ -428,6 +451,8 @@ figure4 <- ggarrange(p3, p4,
                     #hjust = c(-1.5, -2.5),
                     #vjust = c(3.5, 3.5),
                     ncol = 1, nrow = 2,
+                    spacing = 1,
                     font.label = list(family = "serif", size = 16))
 figure4
 ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/figure4.png")
+

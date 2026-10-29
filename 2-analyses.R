@@ -46,8 +46,7 @@ M_2019$re <- factor(M_2019$re,
   # in alphabetical order
 
 
-# 
-
+# Plot for females
 
 p1 <- ggplot(data = F_2019,
        aes(x = x, y = dx, linetype = re, color = re, shape = re)) +
@@ -70,11 +69,14 @@ p1 <- ggplot(data = F_2019,
         text = element_text(size = 12, family = "serif"),
         panel.grid.major = element_blank(),
         panel.grid.minor = element_blank(),
+        panel.border = element_rect(colour = "black", fill = NA),
         #plot.margin = margin(t = 20, r = 5, b = 5, l = 5),
         legend.position = c(0.3, 0.6),
         legend.text = element_text(size = 12),
         legend.key.width = unit(3, "line"))
 
+
+# Plot for males
 
 p2 <- ggplot(data = M_2019,
        aes(x = x, y = dx, linetype = re, color = re, shape = re)) +
@@ -97,6 +99,7 @@ p2 <- ggplot(data = M_2019,
         text = element_text(size = 12, family = "serif"),
         panel.grid.major = element_blank(),
         panel.grid.minor = element_blank(),
+        panel.border = element_rect(colour = "black", fill = NA),
         #plot.margin = margin(t = 20, r = 5, b = 5, l = 5),
         legend.position = c(0.3, 0.6),
         legend.text = element_text(size = 12),
@@ -115,10 +118,11 @@ p2 <- ggplot(data = M_2019,
 
 windows(width = 6, height = 8)
 figure <- ggarrange(p1, p2,
-                    labels = c("Women", "Men"),
+                    labels = c("Females", "Males"),
                     hjust = c(-1.5, -2.5),
                     vjust = c(3.5, 3.5),
                     ncol = 1, nrow = 2,
+                    spacing = 1,
                     font.label = list(family = "serif", size = 16))
 figure
 ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/figure1.png")

@@ -117,7 +117,8 @@ ggplot(decomp_disadvantaged, aes(x = num)) +
         axis.text.x = element_text(color = "black", size = 8, angle = 45,
                                    vjust = 1, hjust = 1),
         panel.grid.major = element_blank(),
-        panel.grid.minor = element_blank())
+        panel.grid.minor = element_blank(),
+        panel.border = element_rect(colour = "black", fill = NA))
 ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/figure2_disadvantaged.png")
 
 
@@ -150,5 +151,6 @@ ggplot(decomp_advantaged, aes(x = num)) +
         axis.text.x = element_text(color = "black", size = 8, angle = 45,
                                    vjust = 1, hjust = 1),
         panel.grid.major = element_blank(),
-        panel.grid.minor = element_blank())
+        panel.grid.minor = element_blank(),
+        panel.border = element_rect(colour = "black", fill = NA))
 ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/figure3_advantaged.png")
