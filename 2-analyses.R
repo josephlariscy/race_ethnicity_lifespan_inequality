@@ -1,11 +1,11 @@
 # Calculations and figures
 
-install.packages("dplyr")
-install.packages("ggplot2")
-install.packages("ggpubr")
-install.packages("gt")
-install.packages("scales")
-install.packages("webshot2")  # needed for gt_save()
+#install.packages("dplyr")
+#install.packages("ggplot2")
+#install.packages("ggpubr")
+#install.packages("gt")
+#install.packages("scales")
+#install.packages("webshot2")  # needed for gt_save()
 library(dplyr)
 library(ggplot2)
 library(gt)

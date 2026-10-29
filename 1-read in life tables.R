@@ -5,9 +5,9 @@
 options(scipen = 999)  # remove scientific notation for mx and qx series
 
 # Data are imported directly from the NCHS FTP. They are stored as .xlsx files.
-install.packages("curl")
-install.packages("readxl")
-install.packages("remotes")  # enables install_github()
+#install.packages("curl")
+#install.packages("readxl")
+#install.packages("remotes")  # enables install_github()
 library(curl)
 library(readxl)
 library(remotes)

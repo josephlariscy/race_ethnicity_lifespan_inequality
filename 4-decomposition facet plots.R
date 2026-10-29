@@ -3,7 +3,7 @@
 rm(decomp_F_API_NHW, decomp_F_HIS_NHW, decomp_F_IND_NHW, decomp_F_NHB_NHW,
    decomp_M_API_NHW, decomp_M_HIS_NHW, decomp_M_IND_NHW, decomp_M_NHB_NHW)
 
-# Add a label for each group and remove variables that are no longer needed
+# Add a label for each comparison and remove variables that are no longer needed
 decomp_F_API_NHW_5yr <- cbind(decomp_F_API_NHW_5yr, 
                               label = rep("Asian females relative to NH white females", 24))
 decomp_F_API_NHW_5yr <- subset(decomp_F_API_NHW_5yr,
@@ -53,6 +53,7 @@ decomp_M_NHB_NHW_5yr <- subset(decomp_M_NHB_NHW_5yr,
                                           M_NHB_NHW_ratio, num, label))
 
 # standardize the variable names
+# Females
 decomp_F_API_NHW_5yr <- decomp_F_API_NHW_5yr |> 
   rename(contrib = contrib_F_API_NHW,
         ratio = F_API_NHW_ratio)
@@ -69,6 +70,7 @@ decomp_F_NHB_NHW_5yr <- decomp_F_NHB_NHW_5yr |>
   rename(contrib = contrib_F_NHB_NHW,
          ratio = F_NHB_NHW_ratio)
 
+# Males
 decomp_M_API_NHW_5yr <- decomp_M_API_NHW_5yr |> 
   rename(contrib = contrib_M_API_NHW,
          ratio = M_API_NHW_ratio)
@@ -86,7 +88,7 @@ decomp_M_NHB_NHW_5yr <- decomp_M_NHB_NHW_5yr |>
          ratio = M_NHB_NHW_ratio)
 
 
-# Figure for groups with e-dagger DISADVANTAGE
+# Figure for groups with e-dagger DISADVANTAGE (AI/AN and NH black)
 decomp_disadvantaged <- rbind(decomp_F_IND_NHW_5yr, decomp_F_NHB_NHW_5yr,
                               decomp_M_IND_NHW_5yr, decomp_M_NHB_NHW_5yr)
 
@@ -103,15 +105,14 @@ ggplot(decomp_disadvantaged, aes(x = num)) +
             color = "#500000") +
   geom_hline(yintercept = 0) +
   facet_wrap(~ label, ncol = 2) +
-  scale_y_continuous(name = "Age group contribution to diff.
-in lifespan inequality (bars)",
+  scale_y_continuous(name = "Age group contribution to difference in lifespan inequality (bars)",
                      limits = c(primary_min, primary_max),
                      sec.axis = sec_axis(~ . * slope1 + 1, name = "Mortality rate ratio (line)")) +
   scale_x_continuous(breaks = 1:24, labels = age.lbl) +
-  xlab(expression(bold("Age group"))) +
+  xlab("Age group") +
   theme_bw() +
   theme(text = element_text(family = "serif"),
-        axis.title = element_text(size = 12),
+        axis.title = element_text(face = "bold", size = 12),
         axis.text.y = element_text(color = "black", size = 12),
         axis.text.x = element_text(color = "black", size = 8, angle = 45,
                                    vjust = 1, hjust = 1),
@@ -120,7 +121,7 @@ in lifespan inequality (bars)",
 ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/figure2_disadvantaged.png")
 
 
-# Figure for groups with e-dagger ADVANTAGE
+# Figure for groups with e-dagger ADVANTAGE (Asian and Hispanic)
 decomp_advantaged <- rbind(decomp_F_API_NHW_5yr, decomp_F_HIS_NHW_5yr,
                            decomp_M_API_NHW_5yr, decomp_M_HIS_NHW_5yr)
 
@@ -137,15 +138,14 @@ ggplot(decomp_advantaged, aes(x = num)) +
             color = "#500000") +
   geom_hline(yintercept = 0) +
   facet_wrap(~ label, ncol = 2) +
-  scale_y_continuous(name = "Age group contribution to diff.
-in lifespan inequality (bars)",
+  scale_y_continuous(name = "Age group contribution to difference in lifespan inequality (bars)",
                      limits = c(primary_min, primary_max),
                      sec.axis = sec_axis(~ . * slope2 + 1, name = "Mortality rate ratio (line)")) +
   scale_x_continuous(breaks = 1:24, labels = age.lbl) +
-  xlab(expression(bold("Age group"))) +
+  xlab("Age group") +
   theme_bw() +
   theme(text = element_text(family = "serif"),
-        axis.title = element_text(size = 12),
+        axis.title = element_text(face = "bold", size = 12),
         axis.text.y = element_text(color = "black", size = 12),
         axis.text.x = element_text(color = "black", size = 8, angle = 45,
                                    vjust = 1, hjust = 1),
