@@ -8,6 +8,7 @@
 # group. This only seems to matter for AI/AN and NH blacks since their threshold
 # ages declined a lot from 2019 to 2020.
 
+
 # Females ##########################################
 
 # Asian females
@@ -225,7 +226,7 @@ round(M_IND_old, 2)
 round(M_IND_young + M_IND_old, 2)
 
 
-# Now I have to combine this information into a data frame with values:
+# Now I combine this information into a data frame with values:
 # RE, threshold, young, old, young_old_diff, blank
 
 # I think I will also need a value that equals threshold age minus young.
@@ -273,7 +274,7 @@ order <- c("NH AI/AN", "NH black", "NH white", "Hispanic", "NH Asian")
 F_offset_long$F_re <- factor(F_offset_long$F_re, levels = order)
 
 
-ggplot(F_offset_long, aes(fill = bar, color = bar, y = F_re, x = value)) + 
+p3 <- ggplot(F_offset_long, aes(fill = bar, color = bar, y = F_re, x = value)) + 
   geom_col(position = position_stack(reverse = TRUE), 
             linewidth = 0.5) +
   geom_text(aes(label = ifelse(bar == "F_old", paste0("\u2013", sprintf("%.1f", value)), sprintf("%.1f", value)), hjust = my_hjust),
@@ -319,6 +320,114 @@ ggplot(F_offset_long, aes(fill = bar, color = bar, y = F_re, x = value)) +
            y = 0, yend = "Hispanic") +
   annotate("segment", x = F_threshold[F_re=="NH Asian"], 
            xend = F_threshold[F_re=="NH Asian"], 
-           y = 0, yend = "NH Asian")
+           y = 0, yend = "NH Asian") +
+  annotate("text", x = -Inf, y = Inf, hjust = -0.2, vjust = 1.8, 
+           label = "Females", size = 6, fontface = "bold", family = "serif")
+
 
 # Source for stacked bar: https://r-graph-gallery.com/48-grouped-barplot-with-ggplot2
+
+
+
+# Figure for males
+
+M_re <- c("NH Asian", "Hispanic", "NH white", "NH black", "NH AI/AN")
+M_threshold <- c(82, 76, 75, 67, 62)
+M_young <- c(M_API_young, M_HIS_young, M_NHW_young, M_NHB_young, M_IND_young)
+M_old <- c(M_API_old, M_HIS_old, M_NHW_old, M_NHB_old, M_IND_old)
+M_offset_wide <- data.frame(M_re, M_threshold, M_young, M_old)
+
+M_offset_wide$M_young_old_diff <- M_offset_wide$M_young + M_offset_wide$M_old
+M_offset_wide$M_blank <- M_offset_wide$M_threshold - M_offset_wide$M_young
+
+
+library(tidyr)
+# I need to change the data frame from wide to long for the stacked bar chart
+M_offset_long <- M_offset_wide |> 
+  pivot_longer(cols = c(M_blank, M_young, M_old),
+               names_to = 'bar',
+               values_to = 'value') 
+
+# Change M_old values to absolute value
+M_offset_long$value <- abs(M_offset_long$value)
+
+install.packages("forcats")
+library(forcats)
+M_offset_long$bar = fct_relevel(M_offset_long$bar, "M_blank", "M_young", "M_old")
+
+
+# This code moves the bar labels to the left and right of the bars
+M_offset_long <- M_offset_long |>
+  mutate(my_hjust = case_when(
+    bar == "M_young" & value < 0.9 ~ 1.7,
+    bar == "M_young" & value >= 0.9 ~ 2.2,
+    bar == "M_old" ~ -0.2))
+
+# Order the racial/ethnic groups, not in alphabetical order
+# Specify your preferred custom order
+order <- c("NH AI/AN", "NH black", "NH white", "Hispanic", "NH Asian")
+
+# Convert the column to a factor with those exact levels
+M_offset_long$M_re <- factor(M_offset_long$M_re, levels = order)
+
+
+p4 <- ggplot(M_offset_long, aes(fill = bar, color = bar, y = M_re, x = value)) + 
+  geom_col(position = position_stack(reverse = TRUE), 
+           linewidth = 0.5) +
+  geom_text(aes(label = ifelse(bar == "M_old", paste0("\u2013", sprintf("%.1f", value)), sprintf("%.1f", value)), hjust = my_hjust),
+            position = position_stack(reverse = TRUE), 
+            show.legend = FALSE,
+            family = "serif") + 
+  # ifelse adds en dash to M_old values
+  # sprintf rounds to one decimal place and forces trailing 0 to be displayed
+  # removes letter a from legend squares
+  xlab(expression(bold("Threshold Age (")~bolditalic("a")~bold(""^"\u2020")~bold(")"))) +
+  ylab("") +
+  coord_cartesian(xlim = c(60, 90)) +
+  scale_fill_manual(values = c("white", "grey", "black"),
+                    labels = c("", "Young deaths", "Old deaths")) +
+  scale_color_manual(values = c("transparent", "black", "black"),
+                     guide = "none") +
+  # sclae_color_manual() adds black borders for bars
+  # guide = "none" removes a second legend
+  #scale_fill_discrete(labels = c("", "Young deaths", "Old")) +
+  theme_bw() +
+  theme(
+    text = element_text(family = "serif"),
+    legend.title = element_blank(),
+    legend.position = "inside",
+    legend.position.inside = c(0.25, 0.7),
+    legend.text = element_text(size = 12),
+    axis.title = element_text(face = "bold", size = 12),
+    axis.text.y = element_text(color = "black", size = 12),
+    axis.text.x = element_text(color = "black", size = 12),
+    panel.grid.major = element_blank(),
+    panel.grid.minor = element_blank()) +
+  annotate("segment", x = M_threshold[M_re=="NH AI/AN"], 
+           xend = M_threshold[M_re=="NH AI/AN"], 
+           y = 0, yend = "NH AI/AN") +
+  annotate("segment", x = M_threshold[M_re=="NH white"], 
+           xend = M_threshold[M_re=="NH white"], 
+           y = 0, yend = "NH white") +
+  annotate("segment", x = M_threshold[M_re=="NH black"], 
+           xend = M_threshold[M_re=="NH black"], 
+           y = 0, yend = "NH black") +
+  annotate("segment", x = M_threshold[M_re=="Hispanic"], 
+           xend = M_threshold[M_re=="Hispanic"], 
+           y = 0, yend = "Hispanic") +
+  annotate("segment", x = M_threshold[M_re=="NH Asian"], 
+           xend = M_threshold[M_re=="NH Asian"], 
+           y = 0, yend = "NH Asian") +
+  annotate("text", x = -Inf, y = Inf, hjust = -0.2, vjust = 1.8, 
+           label = "Males", size = 6, fontface = "bold", family = "serif")
+
+
+windows(width = 6, height = 8)
+figure4 <- ggarrange(p3, p4,
+                    #labels = c("Women", "Men"),
+                    #hjust = c(-1.5, -2.5),
+                    #vjust = c(3.5, 3.5),
+                    ncol = 1, nrow = 2,
+                    font.label = list(family = "serif", size = 16))
+figure4
+ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/figure4.png")
