@@ -125,7 +125,8 @@ figure <- ggarrange(p1, p2,
                     spacing = 1,
                     font.label = list(family = "serif", size = 16))
 figure
-ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/figure1.png")
+ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/figure1.png", bg = "white")
+# bg = "white" removed a faint grey line between the two plots)
 
 
 # Table 1: Life expectancy and lifespan inequality in 2019 and 2020 ----

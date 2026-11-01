@@ -454,5 +454,6 @@ figure4 <- ggarrange(p3, p4,
                     spacing = 1,
                     font.label = list(family = "serif", size = 16))
 figure4
-ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/figure4.png")
+ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/figure4.png", bg = "white")
+   # bg = "white" removed a thin grey line between the two plots")
 

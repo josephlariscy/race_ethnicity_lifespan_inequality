@@ -196,7 +196,7 @@ age.lbl <- c("0", "1\u20134", "5\u20139", "10\u201314",
 
 # Bar chart of e-dagger decomposition
 windows(width = 10, height = 6.5)
-F_BW_decomp <- ggplot(decomp_F_NHB_NHW_5yr, aes(x = num, y = contrib_F_NHB_NHW)) + 
+F_NHB_decomp <- ggplot(decomp_F_NHB_NHW_5yr, aes(x = num, y = contrib_F_NHB_NHW)) + 
   geom_bar(stat = "identity") +
   geom_hline(yintercept = 0) +
   scale_x_continuous(breaks = 1:24, labels = age.lbl) +
@@ -210,7 +210,7 @@ F_BW_decomp <- ggplot(decomp_F_NHB_NHW_5yr, aes(x = num, y = contrib_F_NHB_NHW))
                                    vjust = 1, hjust = 1),
         panel.grid.major = element_blank(),
         panel.grid.minor = element_blank())
-ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/F_BW_decomp.png")
+ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/decomp figures/F_NHB_decomp.png")
 
 # Line graph of five-year mortality rate ratios
 windows(width = 10, height = 6.5)
@@ -228,7 +228,7 @@ ggplot(decomp_F_NHB_NHW_5yr, aes(x = num, y = F_NHB_NHW_ratio)) +
                                    vjust = 1, hjust = 1),
         panel.grid.major = element_blank(),
         panel.grid.minor = element_blank())
-ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/F_NHB_NHW_ratio.png")
+ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/decomp figures/F_NHB_NHW_ratio.png")
 
 
 
@@ -296,7 +296,7 @@ F_API_NHW_decomp <- ggplot(decomp_F_API_NHW_5yr, aes(x = num, y = contrib_F_API_
                                    vjust = 1, hjust = 1),
         panel.grid.major = element_blank(),
         panel.grid.minor = element_blank())
-ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/F_API_NHW_decomp.png")
+ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/decomp figures/F_API_NHW_decomp.png")
 
 # Rate ratios in five-year groups
 windows(width = 10, height = 6.5)
@@ -314,7 +314,7 @@ F_API_NHW_ratio <- ggplot(decomp_F_API_NHW_5yr, aes(x = num, y = F_API_NHW_ratio
                                    vjust = 1, hjust = 1),
         panel.grid.major = element_blank(),
         panel.grid.minor = element_blank())
-ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/F_API_NHW_ratio.png")
+ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/decomp figures/F_API_NHW_ratio.png")
 
 
 # Indian and white females
@@ -381,7 +381,7 @@ F_IND_NHW_decomp <- ggplot(decomp_F_IND_NHW_5yr, aes(x = num, y = contrib_F_IND_
                                    vjust = 1, hjust = 1),
         panel.grid.major = element_blank(),
         panel.grid.minor = element_blank())
-ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/F_IND_NHW_decomp.png")
+ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/decomp figures/F_IND_NHW_decomp.png")
 
 # Rate ratios in five-year groups
 windows(width = 10, height = 6.5)
@@ -399,7 +399,7 @@ F_IND_NHW_ratio <- ggplot(decomp_F_IND_NHW_5yr, aes(x = num, y = F_IND_NHW_ratio
                                    vjust = 1, hjust = 1),
         panel.grid.major = element_blank(),
         panel.grid.minor = element_blank())
-ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/F_IND_NHW_ratio.png")
+ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/decomp figures/F_IND_NHW_ratio.png")
 
 
 # Hispanic and white females
@@ -466,7 +466,7 @@ F_HIS_NHW_decomp <- ggplot(decomp_F_HIS_NHW_5yr, aes(x = num, y = contrib_F_HIS_
                                    vjust = 1, hjust = 1),
         panel.grid.major = element_blank(),
         panel.grid.minor = element_blank())
-ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/F_HIS_NHW_decomp.png")
+ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/decomp figures/F_HIS_NHW_decomp.png")
 
 # Rate ratios in five-year groups
 windows(width = 10, height = 6.5)
@@ -484,7 +484,7 @@ F_HIS_NHW_ratio <- ggplot(decomp_F_HIS_NHW_5yr, aes(x = num, y = F_HIS_NHW_ratio
                                    vjust = 1, hjust = 1),
         panel.grid.major = element_blank(),
         panel.grid.minor = element_blank())
-ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/F_HIS_NHW_ratio.png")
+ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/decomp figures/F_HIS_NHW_ratio.png")
 
 
 
@@ -571,7 +571,7 @@ M_BW_decomp <- ggplot(decomp_M_NHB_NHW_5yr, aes(x = num, y = contrib_M_NHB_NHW))
                                    vjust = 1, hjust = 1),
         panel.grid.major = element_blank(),
         panel.grid.minor = element_blank())
-ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/M_NHB_NHW_decomp.png")
+ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/decomp figures/M_NHB_NHW_decomp.png")
 
 # Line graph of five-year mortality rate ratios
 windows(width = 10, height = 6.5)
@@ -589,7 +589,7 @@ ggplot(decomp_M_NHB_NHW_5yr, aes(x = num, y = M_NHB_NHW_ratio)) +
                                    vjust = 1, hjust = 1),
         panel.grid.major = element_blank(),
         panel.grid.minor = element_blank())
-ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/M_NHB_NHW_ratio.png")
+ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/decomp figures/M_NHB_NHW_ratio.png")
 
 
 
@@ -657,7 +657,7 @@ M_API_NHW_decomp <- ggplot(decomp_M_API_NHW_5yr, aes(x = num, y = contrib_M_API_
                                    vjust = 1, hjust = 1),
         panel.grid.major = element_blank(),
         panel.grid.minor = element_blank())
-ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/M_API_NHW_decomp.png")
+ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/decomp figures/M_API_NHW_decomp.png")
 
 # Rate ratios in five-year groups
 windows(width = 10, height = 6.5)
@@ -675,7 +675,7 @@ M_API_NHW_ratio <- ggplot(decomp_M_API_NHW_5yr, aes(x = num, y = M_API_NHW_ratio
                                    vjust = 1, hjust = 1),
         panel.grid.major = element_blank(),
         panel.grid.minor = element_blank())
-ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/M_API_NHW_ratio.png")
+ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/decomp figures/M_API_NHW_ratio.png")
 
 
 # Indian and white females
@@ -742,7 +742,7 @@ M_IND_NHW_decomp <- ggplot(decomp_M_IND_NHW_5yr, aes(x = num, y = contrib_M_IND_
                                    vjust = 1, hjust = 1),
         panel.grid.major = element_blank(),
         panel.grid.minor = element_blank())
-ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/M_IND_NHW_decomp.png")
+ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/decomp figures/M_IND_NHW_decomp.png")
 
 # Rate ratios in five-year groups
 windows(width = 10, height = 6.5)
@@ -760,7 +760,7 @@ M_IND_NHW_ratio <- ggplot(decomp_M_IND_NHW_5yr, aes(x = num, y = M_IND_NHW_ratio
                                    vjust = 1, hjust = 1),
         panel.grid.major = element_blank(),
         panel.grid.minor = element_blank())
-ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/M_IND_NHW_ratio.png")
+ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/decomp figures/M_IND_NHW_ratio.png")
 
 
 # Hispanic and white females
@@ -827,7 +827,7 @@ M_HIS_NHW_decomp <- ggplot(decomp_M_HIS_NHW_5yr, aes(x = num, y = contrib_M_HIS_
                                    vjust = 1, hjust = 1),
         panel.grid.major = element_blank(),
         panel.grid.minor = element_blank())
-ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/M_HIS_NHW_decomp.png")
+ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/decomp figures/M_HIS_NHW_decomp.png")
 
 # Rate ratios in five-year groups
 windows(width = 10, height = 6.5)
@@ -845,7 +845,7 @@ M_HIS_NHW_ratio <- ggplot(decomp_M_HIS_NHW_5yr, aes(x = num, y = M_HIS_NHW_ratio
                                    vjust = 1, hjust = 1),
         panel.grid.major = element_blank(),
         panel.grid.minor = element_blank())
-ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/M_HIS_NHW_ratio.png")
+ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/decomp figures/M_HIS_NHW_ratio.png")
 
 # Combined chart: Hispanic-white
 #coeff <- 1
