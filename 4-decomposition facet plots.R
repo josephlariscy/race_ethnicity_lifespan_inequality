@@ -1,11 +1,11 @@
-# Remove data frames with 111 age values so I can focus on data frames with
-# 24 age groups
+# Remove data frames with 111 single age values so I can focus on data frames 
+# with 24 age groups
 rm(decomp_F_API_NHW, decomp_F_HIS_NHW, decomp_F_IND_NHW, decomp_F_NHB_NHW,
    decomp_M_API_NHW, decomp_M_HIS_NHW, decomp_M_IND_NHW, decomp_M_NHB_NHW)
 
 # Add a label for each comparison and remove variables that are no longer needed
 decomp_F_API_NHW_5yr <- cbind(decomp_F_API_NHW_5yr, 
-                              label = rep("Asian females relative to NH white females", 24))
+                              label = rep("NH Asian females relative to NH white females", 24))
 decomp_F_API_NHW_5yr <- subset(decomp_F_API_NHW_5yr,
                                select = c(age_group, contrib_F_API_NHW, 
                                           F_API_NHW_ratio, num, label))
@@ -17,7 +17,7 @@ decomp_F_HIS_NHW_5yr <- subset(decomp_F_HIS_NHW_5yr,
                                           F_HIS_NHW_ratio, num, label))
 
 decomp_F_IND_NHW_5yr <- cbind(decomp_F_IND_NHW_5yr,
-                              label = rep("AI/AN females relative to NH white females", 24))
+                              label = rep("NH AI/AN females relative to NH white females", 24))
 decomp_F_IND_NHW_5yr <- subset(decomp_F_IND_NHW_5yr,
                                select = c(age_group, contrib_F_IND_NHW,
                                           F_IND_NHW_ratio, num, label))
@@ -29,7 +29,7 @@ decomp_F_NHB_NHW_5yr <- subset(decomp_F_NHB_NHW_5yr,
                                           F_NHB_NHW_ratio, num, label))
 
 decomp_M_API_NHW_5yr <- cbind(decomp_M_API_NHW_5yr, 
-                              label = rep("Asian males relative to NH white males", 24))
+                              label = rep("NH Asian males relative to NH white males", 24))
 decomp_M_API_NHW_5yr <- subset(decomp_M_API_NHW_5yr,
                                select = c(age_group, contrib_M_API_NHW, 
                                           M_API_NHW_ratio, num, label))
@@ -41,7 +41,7 @@ decomp_M_HIS_NHW_5yr <- subset(decomp_M_HIS_NHW_5yr,
                                           M_HIS_NHW_ratio, num, label))
 
 decomp_M_IND_NHW_5yr <- cbind(decomp_M_IND_NHW_5yr,
-                              label = rep("AI/AN males relative to NH white males", 24))
+                              label = rep("NH AI/AN males relative to NH white males", 24))
 decomp_M_IND_NHW_5yr <- subset(decomp_M_IND_NHW_5yr,
                                select = c(age_group, contrib_M_IND_NHW,
                                           M_IND_NHW_ratio, num, label))
@@ -105,7 +105,7 @@ ggplot(decomp_disadvantaged, aes(x = num)) +
             color = "#500000") +
   geom_hline(yintercept = 0) +
   facet_wrap(~ label, ncol = 2) +
-  scale_y_continuous(name = "Age group contribution to difference in lifespan inequality (bars)",
+  scale_y_continuous(name = "Age contribution to difference in lifespan inequality (bars)",
                      limits = c(primary_min, primary_max),
                      sec.axis = sec_axis(~ . * slope1 + 1, name = "Mortality rate ratio (line)")) +
   scale_x_continuous(breaks = 1:24, labels = age.lbl) +
@@ -139,7 +139,7 @@ ggplot(decomp_advantaged, aes(x = num)) +
             color = "#500000") +
   geom_hline(yintercept = 0) +
   facet_wrap(~ label, ncol = 2) +
-  scale_y_continuous(name = "Age group contribution to difference in lifespan inequality (bars)",
+  scale_y_continuous(name = "Age contribution to difference in lifespan inequality (bars)",
                      limits = c(primary_min, primary_max),
                      sec.axis = sec_axis(~ . * slope2 + 1, name = "Mortality rate ratio (line)")) +
   scale_x_continuous(breaks = 1:24, labels = age.lbl) +

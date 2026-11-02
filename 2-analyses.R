@@ -220,6 +220,7 @@ table1_gt <- table1 |>
             locations = cells_stub()) |>  
   tab_header(title = md("**Table 1.** Life expectancy and life disparity by race/ethnicity and sex, 2019 and 2020")) |>  
   opt_align_table_header(align = "left") |>
+  cols_align_decimal(columns = c("F_stat_diff", "M_stat_diff")) |>
   cols_align(align = "center", columns = c("F_stat_diff", "M_stat_diff")) |>
   cols_hide(columns = stat) |>
   tab_source_note(source_note = md("*Source:* 2019 and 2020 U.S. life tables (Arias & Xu, 2022a, 2022b).")) |>
