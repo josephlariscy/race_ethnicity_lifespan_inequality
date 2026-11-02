@@ -252,6 +252,7 @@ table1_gt |>
   gtsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/table1.png")
 
 
-# Table of threshold values, by sex and year?
-
-#Thresh_F <- data.frame(adag = c())
+# Some journals require tables in an editable format
+#install.packages("writexl")
+library(writexl)
+write_xlsx(table1, path = "C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/table1.xlsx")
