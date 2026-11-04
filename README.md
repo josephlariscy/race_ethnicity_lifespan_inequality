@@ -1,3 +1,3 @@
 # Race/ethnicity and Lifespan Inequality in the United States
 
-Data are drawn from NCHS FTP for 2019 and 2020 U.S. life tables.
+Data are drawn from CDC FTP for U.S. life tables for 2019 (https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/70-19/) and 2020 (https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/71-01/).
