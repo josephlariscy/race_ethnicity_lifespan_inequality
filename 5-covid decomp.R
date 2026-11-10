@@ -15,7 +15,7 @@
 contrib_F_API <- stepwise_replacement(func = edagger.frommx,
                                       pars1 = mx_F_2019_API,
                                       pars2 = mx_F_2020_API,
-                                      symmetrical = TRUE,
+                                      symmetrical = FALSE,
                                       direction = "down",
                                       age = 0:110)
 #contrib_F_API
@@ -41,7 +41,7 @@ round(F_API_young + F_API_old, 2)
 contrib_F_HIS <- stepwise_replacement(func = edagger.frommx,
                                       pars1 = mx_F_2019_HIS,
                                       pars2 = mx_F_2020_HIS,
-                                      symmetrical = TRUE,
+                                      symmetrical = FALSE,
                                       direction = "down",
                                       age = 0:110)
 #contrib_F_NHB
@@ -64,7 +64,7 @@ round(F_HIS_young + F_HIS_old, 2)
 contrib_F_NHW <- stepwise_replacement(func = edagger.frommx,
                                       pars1 = mx_F_2019_NHW,
                                       pars2 = mx_F_2020_NHW,
-                                      symmetrical = TRUE,
+                                      symmetrical = FALSE,
                                       direction = "down",
                                       age = 0:110)
 #contrib_F_NHW
@@ -87,7 +87,7 @@ round(F_NHW_young + F_NHW_old, 2)
 contrib_F_NHB <- stepwise_replacement(func = edagger.frommx,
                                           pars1 = mx_F_2019_NHB,
                                           pars2 = mx_F_2020_NHB,
-                                          symmetrical = TRUE,
+                                          symmetrical = FALSE,
                                           direction = "down",
                                           age = 0:110)
 #contrib_F_NHB
@@ -110,7 +110,7 @@ round(F_NHB_young + F_NHB_old, 2)
 contrib_F_IND <- stepwise_replacement(func = edagger.frommx,
                                       pars1 = mx_F_2019_IND,
                                       pars2 = mx_F_2020_IND,
-                                      symmetrical = TRUE,
+                                      symmetrical = FALSE,
                                       direction = "down",
                                       age = 0:110)
 #contrib_F_IND
@@ -135,7 +135,7 @@ round(F_IND_young + F_IND_old, 2)
 contrib_M_API <- stepwise_replacement(func = edagger.frommx,
                                       pars1 = mx_M_2019_API,
                                       pars2 = mx_M_2020_API,
-                                      symmetrical = TRUE,
+                                      symmetrical = FALSE,
                                       direction = "down",
                                       age = 0:110)
 #contrib_M_API
@@ -158,7 +158,7 @@ round(M_API_young + M_API_old, 2)
 contrib_M_HIS <- stepwise_replacement(func = edagger.frommx,
                                       pars1 = mx_M_2019_HIS,
                                       pars2 = mx_M_2020_HIS,
-                                      symmetrical = TRUE,
+                                      symmetrical = FALSE,
                                       direction = "down",
                                       age = 0:110)
 #contrib_M_NHB
@@ -181,7 +181,7 @@ round(M_HIS_young + M_HIS_old, 2)
 contrib_M_NHW <- stepwise_replacement(func = edagger.frommx,
                                       pars1 = mx_M_2019_NHW,
                                       pars2 = mx_M_2020_NHW,
-                                      symmetrical = TRUE,
+                                      symmetrical = FALSE,
                                       direction = "down",
                                       age = 0:110)
 #contrib_M_NHW
@@ -204,7 +204,7 @@ round(M_NHW_young + M_NHW_old, 2)
 contrib_M_NHB <- stepwise_replacement(func = edagger.frommx,
                                       pars1 = mx_M_2019_NHB,
                                       pars2 = mx_M_2020_NHB,
-                                      symmetrical = TRUE,
+                                      symmetrical = FALSE,
                                       direction = "down",
                                       age = 0:110)
 #contrib_M_NHB
@@ -227,7 +227,7 @@ round(M_NHB_young + M_NHB_old, 2)
 contrib_M_IND <- stepwise_replacement(func = edagger.frommx,
                                       pars1 = mx_M_2019_IND,
                                       pars2 = mx_M_2020_IND,
-                                      symmetrical = TRUE,
+                                      symmetrical = FALSE,
                                       direction = "down",
                                       age = 0:110)
 #contrib_M_IND

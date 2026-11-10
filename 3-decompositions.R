@@ -133,7 +133,7 @@ edagger.frommx <- function(mx = mx, age, sex = NULL, ax = NULL){
 contrib_F_NHB_NHW <- stepwise_replacement(func = edagger.frommx,
                                           pars1 = mx_F_2019_NHW,
                                           pars2 = mx_F_2019_NHB,
-                                          symmetrical = TRUE,
+                                          symmetrical = FALSE,
                                           direction = "down",
                                           age = 0:110)
 contrib_F_NHB_NHW
@@ -236,7 +236,7 @@ ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethni
 contrib_F_API_NHW <- stepwise_replacement(func = edagger.frommx,
                                           pars1 = mx_F_2019_NHW,
                                           pars2 = mx_F_2019_API,
-                                          symmetrical = TRUE,
+                                          symmetrical = FALSE,
                                           direction = "down",
                                           age = 0:110)
 contrib_F_API_NHW
@@ -321,7 +321,7 @@ ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethni
 contrib_F_IND_NHW <- stepwise_replacement(func = edagger.frommx,
                                           pars1 = mx_F_2019_NHW,
                                           pars2 = mx_F_2019_IND,
-                                          symmetrical = TRUE,
+                                          symmetrical = FALSE,
                                           direction = "down",
                                           age = 0:110)
 contrib_F_IND_NHW
@@ -406,7 +406,7 @@ ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethni
 contrib_F_HIS_NHW <- stepwise_replacement(func = edagger.frommx,
                                           pars1 = mx_F_2019_NHW,
                                           pars2 = mx_F_2019_HIS,
-                                          symmetrical = TRUE,
+                                          symmetrical = FALSE,
                                           direction = "down",
                                           age = 0:110)
 contrib_F_HIS_NHW
@@ -494,7 +494,7 @@ ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethni
 contrib_M_NHB_NHW <- stepwise_replacement(func = edagger.frommx,
                                           pars1 = mx_M_2019_NHW,
                                           pars2 = mx_M_2019_NHB,
-                                          symmetrical = TRUE,
+                                          symmetrical = FALSE,
                                           direction = "down",
                                           age = 0:110)
 contrib_M_NHB_NHW
@@ -597,7 +597,7 @@ ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethni
 contrib_M_API_NHW <- stepwise_replacement(func = edagger.frommx,
                                           pars1 = mx_M_2019_NHW,
                                           pars2 = mx_M_2019_API,
-                                          symmetrical = TRUE,
+                                          symmetrical = FALSE,
                                           direction = "down",
                                           age = 0:110)
 contrib_M_API_NHW
@@ -682,7 +682,7 @@ ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethni
 contrib_M_IND_NHW <- stepwise_replacement(func = edagger.frommx,
                                           pars1 = mx_M_2019_NHW,
                                           pars2 = mx_M_2019_IND,
-                                          symmetrical = TRUE,
+                                          symmetrical = FALSE,
                                           direction = "down",
                                           age = 0:110)
 contrib_M_IND_NHW
@@ -767,7 +767,7 @@ ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethni
 contrib_M_HIS_NHW <- stepwise_replacement(func = edagger.frommx,
                                           pars1 = mx_M_2019_NHW,
                                           pars2 = mx_M_2019_HIS,
-                                          symmetrical = TRUE,
+                                          symmetrical = FALSE,
                                           direction = "down",
                                           age = 0:110)
 contrib_M_HIS_NHW
