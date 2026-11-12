@@ -27,7 +27,7 @@ library(LifeIneq)
 ## Life table for Hispanic women, 2019 ----
 
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/70-19/Table06.xlsx"
-destfile <- "Table06.xlsx"
+destfile <- tempfile("Table06.xlsx")
 curl_download(url, destfile)
 F_2019_HIS <- read_excel(destfile, 
                          range = "A4:G104",
@@ -149,7 +149,7 @@ abline(v = Thresh_F_2019_HIS, lty = 2)
 ## Life table for non-Hispanic black women, 2019 ----
 
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/70-19/Table15.xlsx"
-destfile <- "Table15.xlsx"
+destfile <- tempfile("Table15.xlsx")
 curl_download(url, destfile)
 F_2019_NHB <- read_excel(destfile, 
                          range = "A4:G104",
@@ -268,7 +268,7 @@ abline(v = Thresh_F_2019_NHB, lty = 2)
 
 ## Life table for American Indian women, 2019 ----
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/70-19/Table09.xlsx"
-destfile <- "Table09.xlsx"
+destfile <- tempfile("Table09.xlsx")
 curl_download(url, destfile)
 F_2019_IND <- read_excel(destfile, 
                          range = "A4:G104",
@@ -385,9 +385,9 @@ Thresh_F_2019_IND
 abline(v = Thresh_F_2019_IND, lty = 2)
 
 
-## Life table for Asian American/Pacific Islander women, 2019 ----
+## Life table for non-Hispanic Asian women, 2019 ----
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/70-19/Table12.xlsx"
-destfile <- "Table12.xlsx"
+destfile <- tempfile("Table12.xlsx")
 curl_download(url, destfile)
 F_2019_API <- read_excel(destfile, 
                          range = "A4:G104",
@@ -507,7 +507,7 @@ abline(v = Thresh_F_2019_API, lty = 2)
 
 ## Life table for Non-Hispanic white women, 2019 ----
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/70-19/Table18.xlsx"
-destfile <- "Table18.xlsx"
+destfile <- tempfile("Table18.xlsx")
 curl_download(url, destfile)
 F_2019_NHW <- read_excel(destfile, 
                          range = "A4:G104",
@@ -630,7 +630,7 @@ abline(v = Thresh_F_2019_NHW, lty = 2)
 ## Life table for Hispanic men, 2019 ----
 
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/70-19/Table05.xlsx"
-destfile <- "Table05.xlsx"
+destfile <- tempfile("Table05.xlsx")
 curl_download(url, destfile)
 M_2019_HIS <- read_excel(destfile, 
                          range = "A4:G104",
@@ -751,7 +751,7 @@ abline(v = Thresh_M_2019_HIS, lty = 2)
 ## Life table for non-Hispanic black men, 2019 ----
 
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/70-19/Table14.xlsx"
-destfile <- "Table14.xlsx"
+destfile <- tempfile("Table14.xlsx")
 curl_download(url, destfile)
 M_2019_NHB <- read_excel(destfile, 
                          range = "A4:G104",
@@ -873,7 +873,7 @@ abline(v = Thresh_M_2019_NHB, lty = 2)
 ## Life table for American Indian men, 2019 ----
 
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/70-19/Table08.xlsx"
-destfile <- "Table08.xlsx"
+destfile <- tempfile("Table08.xlsx")
 curl_download(url, destfile)
 M_2019_IND <- read_excel(destfile, 
                          range = "A4:G104",
@@ -995,7 +995,7 @@ abline(v = Thresh_M_2019_IND, lty = 2)
 ## Life table for Asian/Pacific Islander men, 2019 ----
 
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/70-19/Table11.xlsx"
-destfile <- "Table11.xlsx"
+destfile <- tempfile("Table11.xlsx")
 curl_download(url, destfile)
 M_2019_API <- read_excel(destfile, 
                          range = "A4:G104",
@@ -1117,7 +1117,7 @@ abline(v = Thresh_M_2019_API, lty = 2)
 ## Life table for Non-Hispanic white men, 2019 ----
 
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/70-19/Table17.xlsx"
-destfile <- "Table17.xlsx"
+destfile <- tempfile("Table17.xlsx")
 curl_download(url, destfile)
 M_2019_NHW <- read_excel(destfile, 
                          range = "A4:G104",
@@ -1244,7 +1244,7 @@ abline(v = Thresh_M_2019_NHW, lty = 2)
 ## Life table for Hispanic women, 2020 ----
 
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/71-01/Table06.xlsx"
-destfile <- "Table06.xlsx"
+destfile <- tempfile("Table06.xlsx")
 curl_download(url, destfile)
 F_2020_HIS <- read_excel(destfile, 
                          range = "A4:G104",
@@ -1366,7 +1366,7 @@ abline(v = Thresh_F_2020_HIS, lty = 2)
 ## Life table for non-Hispanic black women, 2020 ----
 
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/71-01/Table15.xlsx"
-destfile <- "Table15.xlsx"
+destfile <- tempfile("Table15.xlsx")
 curl_download(url, destfile)
 F_2020_NHB <- read_excel(destfile, 
                          range = "A4:G104",
@@ -1485,7 +1485,7 @@ abline(v = Thresh_F_2020_NHB, lty = 2)
 
 ## Life table for American Indian women, 2020 ----
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/71-01/Table09.xlsx"
-destfile <- "Table09.xlsx"
+destfile <- tempfile("Table09.xlsx")
 curl_download(url, destfile)
 F_2020_IND <- read_excel(destfile, 
                          range = "A4:G104",
@@ -1602,9 +1602,9 @@ Thresh_F_2020_IND
 abline(v = Thresh_F_2020_IND, lty = 2)
 
 
-## Life table for Asian American/Pacific Islander women, 2020 ----
+## Life table for non-Hispanic Asian women, 2020 ----
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/71-01/Table12.xlsx"
-destfile <- "Table12.xlsx"
+destfile <- tempfile("Table12.xlsx")
 curl_download(url, destfile)
 F_2020_API <- read_excel(destfile, 
                          range = "A4:G104",
@@ -1724,7 +1724,7 @@ abline(v = Thresh_F_2020_API, lty = 2)
 
 ## Life table for Non-Hispanic white women, 2020 ----
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/71-01/Table18.xlsx"
-destfile <- "Table18.xlsx"
+destfile <- tempfile("Table18.xlsx")
 curl_download(url, destfile)
 F_2020_NHW <- read_excel(destfile, 
                          range = "A4:G104",
@@ -1847,7 +1847,7 @@ abline(v = Thresh_F_2020_NHW, lty = 2)
 ## Life table for Hispanic men, 2020 ----
 
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/71-01/Table05.xlsx"
-destfile <- "Table05.xlsx"
+destfile <- tempfile("Table05.xlsx")
 curl_download(url, destfile)
 M_2020_HIS <- read_excel(destfile, 
                          range = "A4:G104",
@@ -1968,7 +1968,7 @@ abline(v = Thresh_M_2020_HIS, lty = 2)
 ## Life table for non-Hispanic black men, 2020 ----
 
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/71-01/Table14.xlsx"
-destfile <- "Table14.xlsx"
+destfile <- tempfile("Table14.xlsx")
 curl_download(url, destfile)
 M_2020_NHB <- read_excel(destfile, 
                          range = "A4:G104",
@@ -2092,7 +2092,7 @@ abline(v = Thresh_M_2020_NHB, lty = 2)
 ## Life table for American Indian men, 2020 ----
 
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/71-01/Table08.xlsx"
-destfile <- "Table08.xlsx"
+destfile <- tempfile("Table08.xlsx")
 curl_download(url, destfile)
 M_2020_IND <- read_excel(destfile, 
                          range = "A4:G104",
@@ -2211,10 +2211,10 @@ abline(v = Thresh_M_2020_IND, lty = 2)
 
 
 
-## Life table for Asian/Pacific Islander men, 2020 ----
+## Life table for non-Hispanic Asian men, 2020 ----
 
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/71-01/Table11.xlsx"
-destfile <- "Table11.xlsx"
+destfile <- tempfile("Table11.xlsx")
 curl_download(url, destfile)
 M_2020_API <- read_excel(destfile, 
                          range = "A4:G104",
@@ -2335,7 +2335,7 @@ abline(v = Thresh_M_2020_API, lty = 2)
 ## Life table for Non-Hispanic white men, 2020 ----
 
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/71-01/Table17.xlsx"
-destfile <- "Table17.xlsx"
+destfile <- tempfile("Table17.xlsx")
 curl_download(url, destfile)
 M_2020_NHW <- read_excel(destfile, 
                          range = "A4:G104",
