@@ -3,7 +3,7 @@
 rm(decomp_F_API_NHW, decomp_F_HIS_NHW, decomp_F_IND_NHW, decomp_F_NHB_NHW,
    decomp_M_API_NHW, decomp_M_HIS_NHW, decomp_M_IND_NHW, decomp_M_NHB_NHW)
 
-# Add a label for each comparison and remove variables that are no longer needed
+# Add a label for each comparison and keep only variables that are needed
 decomp_F_API_NHW_5yr <- cbind(decomp_F_API_NHW_5yr, 
                               label = rep("NH Asian females relative to NH white females", 24))
 decomp_F_API_NHW_5yr <- subset(decomp_F_API_NHW_5yr,
@@ -92,6 +92,7 @@ decomp_M_NHB_NHW_5yr <- decomp_M_NHB_NHW_5yr |>
 decomp_disadvantaged <- rbind(decomp_F_IND_NHW_5yr, decomp_F_NHB_NHW_5yr,
                               decomp_M_IND_NHW_5yr, decomp_M_NHB_NHW_5yr)
 
+# Setting the limits of the two y-axes
 primary_min <- -0.1
 primary_max <- 0.5
 secondary_min <- 0.5
@@ -112,6 +113,7 @@ ggplot(decomp_disadvantaged, aes(x = num)) +
   xlab("Age group") +
   theme_bw() +
   theme(text = element_text(family = "serif"),
+        strip.text = element_text(size = 12),
         axis.title = element_text(face = "bold", size = 12),
         axis.text.y = element_text(color = "black", size = 12),
         axis.text.x = element_text(color = "black", size = 8, angle = 45,
@@ -120,6 +122,8 @@ ggplot(decomp_disadvantaged, aes(x = num)) +
         panel.grid.minor = element_blank(),
         panel.border = element_rect(colour = "black", fill = NA))
 ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/figure2_disadvantaged.png")
+
+  # strip-text changes the size of the title for each facet plot
 
 
 # Figure for groups with e-dagger ADVANTAGE (Asian and Hispanic)
@@ -146,6 +150,7 @@ ggplot(decomp_advantaged, aes(x = num)) +
   xlab("Age group") +
   theme_bw() +
   theme(text = element_text(family = "serif"),
+        strip.text = element_text(size = 12),
         axis.title = element_text(face = "bold", size = 12),
         axis.text.y = element_text(color = "black", size = 12),
         axis.text.x = element_text(color = "black", size = 8, angle = 45,
