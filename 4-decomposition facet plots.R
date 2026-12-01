@@ -130,6 +130,11 @@ ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethni
 decomp_advantaged <- rbind(decomp_F_API_NHW_5yr, decomp_F_HIS_NHW_5yr,
                            decomp_M_API_NHW_5yr, decomp_M_HIS_NHW_5yr)
 
+# Function to have true minus sign for negative numbers on y-axis of plots
+label_true_minus <- function(x){
+  ifelse(sign(x) == -1, paste0("\u2212", abs(x)), x)
+}
+
 primary_min <- -0.4
 primary_max <- 0.4
 secondary_min <- 0.2
@@ -145,6 +150,7 @@ ggplot(decomp_advantaged, aes(x = num)) +
   facet_wrap(~ label, ncol = 2) +
   scale_y_continuous(name = "Age contribution to difference in lifespan inequality (bars)",
                      limits = c(primary_min, primary_max),
+                     labels = label_true_minus,
                      sec.axis = sec_axis(~ . * slope2 + 1, name = "Mortality rate ratio (line)")) +
   scale_x_continuous(breaks = 1:24, labels = age.lbl) +
   xlab("Age group") +
