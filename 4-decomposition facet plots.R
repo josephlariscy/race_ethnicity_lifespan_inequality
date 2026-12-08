@@ -1,3 +1,5 @@
+# Decompositions in facet plots
+
 # Remove data frames with 111 single age values so I can focus on data frames 
 # with 24 age groups
 rm(decomp_F_API_NHW, decomp_F_HIS_NHW, decomp_F_IND_NHW, decomp_F_NHB_NHW,

@@ -35,15 +35,13 @@ lines(M_2019_IND$x, M_2019_IND$dx, type = "l", col = "red")
 
 # Prep data for ggplot
 F_2019 <- rbind(F_2019_API, F_2019_HIS, F_2019_NHW, F_2019_NHB, F_2019_IND)
-F_2019$re <- factor(F_2019$re,
-                    levels = c("API", "HIS", "NHW", "NHB", "IND"),
+F_2019$re <- factor(F_2019$re, levels = c("API", "HIS", "NHW", "NHB", "IND"),
                     labels = c("NH Asian", "Hispanic", "NH white", "NH black", "NH AI/AN"))
 M_2019 <- rbind(M_2019_API, M_2019_HIS, M_2019_NHW, M_2019_NHB, M_2019_IND)
-M_2019$re <- factor(M_2019$re,
-                    levels = c("API", "HIS", "NHW", "NHB", "IND"),
+M_2019$re <- factor(M_2019$re, levels = c("API", "HIS", "NHW", "NHB", "IND"),
                     labels = c("NH Asian", "Hispanic", "NH white", "NH black", "NH AI/AN"))
-  # I had to convert re to a factor variable to keep re groups from being shown
-  # in alphabetical order
+  # I convert re to a factor variable to keep re groups from being shown in
+  # alphabetical order
 
 
 # Plot for females
@@ -59,7 +57,6 @@ p1 <- ggplot(data = F_2019,
   scale_color_manual(values = rep("black", times = 5)) +
   scale_linetype_manual(values = c("solid", "longdash", "solid", "dotted", "solid")) +
   scale_shape_manual(values = c(0, 0, 17, 0, 22)) +
-  #ggtitle(expression(bold("Figure 1:\n")~"Age-at-death distributions for\nracial/ethnic groups in 2019, female")) +
   ylab(expression(bold("Life table deaths"))) +
   xlab(expression(bold("Age"))) +
   labs(dictionary = c(re = expression(bold("Race/ethnicity")))) +
@@ -70,7 +67,6 @@ p1 <- ggplot(data = F_2019,
         panel.grid.major = element_blank(),
         panel.grid.minor = element_blank(),
         panel.border = element_rect(colour = "black", fill = NA),
-        #plot.margin = margin(t = 20, r = 5, b = 5, l = 5),
         legend.position = c(0.3, 0.6),
         legend.text = element_text(size = 12),
         legend.key.width = unit(3, "line"))
@@ -89,7 +85,6 @@ p2 <- ggplot(data = M_2019,
   scale_color_manual(values = rep("black", times = 5)) +
   scale_linetype_manual(values = c("solid", "longdash", "solid", "dotted", "solid")) +
   scale_shape_manual(values = c(0, 0, 17, 0, 22)) +
-  #ggtitle(expression(bold("Figure 1:\n")~"Age-at-death distributions for\nracial/ethnic groups in 2019, female")) +
   ylab(expression(bold("Life table deaths"))) +
   xlab(expression(bold("Age"))) +
   labs(dictionary = c(re = expression(bold("Race/ethnicity")))) +
@@ -100,12 +95,10 @@ p2 <- ggplot(data = M_2019,
         panel.grid.major = element_blank(),
         panel.grid.minor = element_blank(),
         panel.border = element_rect(colour = "black", fill = NA),
-        #plot.margin = margin(t = 20, r = 5, b = 5, l = 5),
         legend.position = c(0.3, 0.6),
         legend.text = element_text(size = 12),
         legend.key.width = unit(3, "line"))
   
-
 # Notes:
   # The option "geom_point(subset(F_2019, x %% 5 == 0..." places markers every 
   # five units instead of every one unit.
@@ -119,7 +112,7 @@ p2 <- ggplot(data = M_2019,
 windows(width = 6, height = 8)
 figure <- ggarrange(p1, p2,
                     labels = c("Females", "Males"),
-                    hjust = c(-1.5, -2.5),
+                    hjust = c(-1.4, -2),
                     vjust = c(3.5, 3.5),
                     ncol = 1, nrow = 2,
                     spacing = 1,
@@ -131,60 +124,58 @@ ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethni
 
 # Table 1: Life expectancy and lifespan inequality in 2019 and 2020 ----
 
-  # I stack the 2020 life tables in the same way I stacked 2019 life tables.
+# I stack the 2020 life tables in the same way I stacked 2019 life tables.
 
 F_2020 <- rbind(F_2020_API, F_2020_HIS, F_2020_NHW, F_2020_NHB, F_2020_IND)
-F_2020$re <- factor(F_2020$re,
-                    levels = c("API", "HIS", "NHW", "NHB", "IND"),
+F_2020$re <- factor(F_2020$re, levels = c("API", "HIS", "NHW", "NHB", "IND"),
                     labels = c("NH Asian", "Hispanic", "NH white", "NH black", "NH AI/AN"))
 M_2020 <- rbind(M_2020_API, M_2020_HIS, M_2020_NHW, M_2020_NHB, M_2020_IND)
-M_2020$re <- factor(M_2020$re,
-                    levels = c("API", "HIS", "NHW", "NHB", "IND"),
+M_2020$re <- factor(M_2020$re, levels = c("API", "HIS", "NHW", "NHB", "IND"),
                     labels = c("NH Asian", "Hispanic", "NH white", "NH black", "NH AI/AN"))
 
 
 # Female life expectancy at birth (e0)
 F_2019_e0 <- F_2019 |> filter(x == 0) |> rename(F_stat_2019 = ex) |> select(re, F_stat_2019)
 F_2020_e0 <- F_2020 |> filter(x == 0) |> rename(F_stat_2020 = ex) |> select(re, F_stat_2020)
-F_e0 <- merge(F_2019_e0, F_2020_e0, by = "re", sort = FALSE)
-  # sort = FALSE prevents the re groups from being sorted in alphabetical order
+F_e0 <- merge(F_2019_e0, F_2020_e0, by = "re", sort = F)
+  # sort = F prevents the re groups from being sorted in alphabetical order
 F_e0$F_stat_diff = F_e0$F_stat_2020 - F_e0$F_stat_2019
 
 # Male life expectancy at birth (e0)
 M_2019_e0 <- M_2019 |> filter(x == 0) |> rename(M_stat_2019 = ex) |> select(re, M_stat_2019)
 M_2020_e0 <- M_2020 |> filter(x == 0) |> rename(M_stat_2020 = ex) |> select(re, M_stat_2020)
-M_e0 <- merge(M_2019_e0, M_2020_e0, by = "re", sort = FALSE)
+M_e0 <- merge(M_2019_e0, M_2020_e0, by = "re", sort = F)
 M_e0$M_stat_diff = M_e0$M_stat_2020 - M_e0$M_stat_2019
 
 # Female life disparity at birth (e-dagger-0)
 F_2019_edag0 <- F_2019 |> filter(x == 0) |> rename(F_stat_2019 = edag) |> select(re, F_stat_2019)
 F_2020_edag0 <- F_2020 |> filter(x == 0) |> rename(F_stat_2020 = edag) |> select(re, F_stat_2020)
-F_edag0 <- merge(F_2019_edag0, F_2020_edag0, by = "re", sort = FALSE)
+F_edag0 <- merge(F_2019_edag0, F_2020_edag0, by = "re", sort = F)
 F_edag0$F_stat_diff = F_edag0$F_stat_2020 - F_edag0$F_stat_2019
 
 # Male life disparity at birth (e-dagger-0)
 M_2019_edag0 <- M_2019 |> filter(x == 0) |> rename(M_stat_2019 = edag) |> select(re, M_stat_2019)
 M_2020_edag0 <- M_2020 |> filter(x == 0) |> rename(M_stat_2020 = edag) |> select(re, M_stat_2020)
-M_edag0 <- merge(M_2019_edag0, M_2020_edag0, by = "re", sort = FALSE)
+M_edag0 <- merge(M_2019_edag0, M_2020_edag0, by = "re", sort = F)
 M_edag0$M_stat_diff = M_edag0$M_stat_2020 - M_edag0$M_stat_2019
 
 # Female life disparity at birth (e-dagger-10)
 F_2019_edag10 <- F_2019 |> filter(x == 10) |> rename(F_stat_2019 = edag) |> select(re, F_stat_2019)
 F_2020_edag10 <- F_2020 |> filter(x == 10) |> rename(F_stat_2020 = edag) |> select(re, F_stat_2020)
-F_edag10 <- merge(F_2019_edag10, F_2020_edag10, by = "re", sort = FALSE)
+F_edag10 <- merge(F_2019_edag10, F_2020_edag10, by = "re", sort = F)
 F_edag10$F_stat_diff = F_edag10$F_stat_2020 - F_edag10$F_stat_2019
 
 # Male life disparity at birth (e-dagger-10)
 M_2019_edag10 <- M_2019 |> filter(x == 10) |> rename(M_stat_2019 = edag) |> select(re, M_stat_2019)
 M_2020_edag10 <- M_2020 |> filter(x == 10) |> rename(M_stat_2020 = edag) |> select(re, M_stat_2020)
-M_edag10 <- merge(M_2019_edag10, M_2020_edag10, by = "re", sort = FALSE)
+M_edag10 <- merge(M_2019_edag10, M_2020_edag10, by = "re", sort = F)
 M_edag10$M_stat_diff = M_edag10$M_stat_2020 - M_edag10$M_stat_2019
 
-e0 <- merge(F_e0, M_e0, by = "re", sort = FALSE)
+e0 <- merge(F_e0, M_e0, by = "re", sort = F)
 e0$stat = rep("e0", 5)
-edag0 <- merge(F_edag0, M_edag0, by = "re", sort = FALSE)
+edag0 <- merge(F_edag0, M_edag0, by = "re", sort = F)
 edag0$stat = rep("edag0", 5)
-edag10 <- merge(F_edag10, M_edag10, by = "re", sort = FALSE)
+edag10 <- merge(F_edag10, M_edag10, by = "re", sort = F)
 edag10$stat = rep("edag10", 5)
 table1 <- rbind(e0, edag0, edag10)
 
@@ -267,7 +258,7 @@ table1_gt |>
   gtsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/table1.png")
 
 
-# Some journals require tables in an editable format
+# Produce Table 1 in an editable format
 #install.packages("writexl")
 library(writexl)
 write_xlsx(table1, path = "C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/table1.xlsx")

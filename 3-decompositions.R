@@ -1,7 +1,6 @@
 # Decomposition analyses
 
-# I used the Andreev and Shkolnikov Excel spreadsheet to decompose differences
-# in lifespan variability. I use the DemoDecomp() package in R.
+# I use the DemoDecomp() package in R.
 
 # The input for the first decomposition will be mx columns, by sex and year.
 # They must be in vector form.
@@ -34,7 +33,7 @@ mx_M_2020_NHW <- M_2020_NHW$mx
 install.packages("DemoDecomp")
 library(DemoDecomp)
 remotes::install_github("timriffe/DemoTools")
-# DemoTools isn't on CRAN, I have to download from Tim Riffe's GitHub
+  # DemoTools isn't on CRAN, I have to download from Tim Riffe's GitHub
 library(DemoTools)
 
 dims <- dim(mx_F_2019_NHW)
@@ -67,7 +66,8 @@ dims <- dim(mx_F_2019_NHW)
 # Source: https://github.com/thiagocalm/EDSD_things/tree/93f0b6e884f46b4664fc9e75711c58a4276512a7/courses/decomposition/day4
 
 
-# Define function
+# Define life table function
+  # ax values from Table 3.3 of Preston, Heuveline, and Guillot (2001)
 edagger.frommx <- function(mx = mx, age, sex = NULL, ax = NULL){
   n <- c(diff(age))
   n <- c(n, n[length(n)])
@@ -186,12 +186,12 @@ decomp_F_NHB_NHW_5yr <- data.frame(cbind(decomp_F_NHB_NHW_5yr, num = seq(1, 24, 
   # the x axis.
 
 # Value labels for x-axis
-age.lbl <- c("0", "1\u20134", "5\u20139", "10\u201314", 
-             "15\u201319", "20\u201324", "25\u201329", "30\u201334",
-             "35\u201339", "40\u201344", "45\u201349", "50\u201354", 
-             "55\u201359", "60\u201364", "65\u201369", "70\u201374", 
-             "75\u201379", "80\u201384", "85\u201389", "90\u201394",
-             "95\u201399", "100\u2013104", "105\u2013109", "110+")
+age.lbl <- c("0", "1\u20134", "5\u20139", "10\u201314", "15\u201319", 
+             "20\u201324",  "25\u201329", "30\u201334", "35\u201339", 
+             "40\u201344",  "45\u201349", "50\u201354", "55\u201359", 
+             "60\u201364",  "65\u201369", "70\u201374", "75\u201379", 
+             "80\u201384",  "85\u201389", "90\u201394", "95\u201399", 
+             "100\u2013104", "105\u2013109", "110+")
   # \u2013 makes an endash
 
 # Bar chart of e-dagger decomposition
@@ -546,14 +546,6 @@ decomp_M_NHB_NHW_5yr <- data.frame(cbind(decomp_M_NHB_NHW_5yr, num = seq(1, 24, 
 # I add row numbers because ggplot was reordering bars when I used age_group as
 # the x axis.
 
-# Value labels for x-axis
-age.lbl <- c("0", "1\u20134", "5\u20139", "10\u201314", 
-             "15\u201319", "20\u201324", "25\u201329", "30\u201334",
-             "35\u201339", "40\u201344", "45\u201349", "50\u201354", 
-             "55\u201359", "60\u201364", "65\u201369", "70\u201374", 
-             "75\u201379", "80\u201384", "85\u201389", "90\u201394",
-             "95\u201399", "100\u2013104", "105\u2013109", "110+")
-# \u2013 makes an endash
 
 # Bar chart of e-dagger decomposition
 windows(width = 10, height = 6.5)

@@ -1,5 +1,5 @@
-# This program imports 2019 and 2020 life table data for five racial/ethnic
-# populations. Life tables are read directly from the NCHS ftp page.
+# This program imports 2019 and 2020 life table data for the five racial/ethnic
+# populations. Life tables are read directly from the NCHS FTP page.
 
 
 options(scipen = 999)  # remove scientific notation for mx and qx series
@@ -29,8 +29,7 @@ library(LifeIneq)
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/70-19/Table06.xlsx"
 destfile <- tempfile("Table06.xlsx")
 curl_download(url, destfile)
-F_2019_HIS <- read_excel(destfile, 
-                         range = "A4:G104",
+F_2019_HIS <- read_excel(destfile, range = "A4:G104",
                          col_names = c("age","qx","lx","dx","Lx","Tx","ex"))
 
 # Add rates
@@ -42,7 +41,7 @@ F_2019_HIS <- F_2019_HIS[0:100, ]
 # Create 10 blank rows
 F_2019_HIS[nrow(F_2019_HIS) + 1:11, ] <- NA
 
-# Age is a character variable with intervals 0-1, 1-2 ,etc.. I just want the
+# Age is a character variable with intervals 0-1, 1-2, etc... I just want the
 # starting age, beginning with 0.
 F_2019_HIS$x <- 0:110
 
@@ -151,8 +150,7 @@ abline(v = Thresh_F_2019_HIS, lty = 2)
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/70-19/Table15.xlsx"
 destfile <- tempfile("Table15.xlsx")
 curl_download(url, destfile)
-F_2019_NHB <- read_excel(destfile, 
-                         range = "A4:G104",
+F_2019_NHB <- read_excel(destfile, range = "A4:G104",
                          col_names = c("age","qx","lx","dx","Lx","Tx","ex"))
 
 # Add rates
@@ -270,8 +268,7 @@ abline(v = Thresh_F_2019_NHB, lty = 2)
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/70-19/Table09.xlsx"
 destfile <- tempfile("Table09.xlsx")
 curl_download(url, destfile)
-F_2019_IND <- read_excel(destfile, 
-                         range = "A4:G104",
+F_2019_IND <- read_excel(destfile, range = "A4:G104",
                          col_names = c("age","qx","lx","dx","Lx","Tx","ex"))
 
 # Add rates
@@ -389,8 +386,7 @@ abline(v = Thresh_F_2019_IND, lty = 2)
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/70-19/Table12.xlsx"
 destfile <- tempfile("Table12.xlsx")
 curl_download(url, destfile)
-F_2019_API <- read_excel(destfile, 
-                         range = "A4:G104",
+F_2019_API <- read_excel(destfile, range = "A4:G104",
                          col_names = c("age","qx","lx","dx","Lx","Tx","ex"))
 
 # Add rates
@@ -509,8 +505,7 @@ abline(v = Thresh_F_2019_API, lty = 2)
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/70-19/Table18.xlsx"
 destfile <- tempfile("Table18.xlsx")
 curl_download(url, destfile)
-F_2019_NHW <- read_excel(destfile, 
-                         range = "A4:G104",
+F_2019_NHW <- read_excel(destfile, range = "A4:G104",
                          col_names = c("age","qx","lx","dx","Lx","Tx","ex"))
 
 # Add rates
@@ -632,8 +627,7 @@ abline(v = Thresh_F_2019_NHW, lty = 2)
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/70-19/Table05.xlsx"
 destfile <- tempfile("Table05.xlsx")
 curl_download(url, destfile)
-M_2019_HIS <- read_excel(destfile, 
-                         range = "A4:G104",
+M_2019_HIS <- read_excel(destfile, range = "A4:G104",
                          col_names = c("age","qx","lx","dx","Lx","Tx","ex"))
 
 # Add rates
@@ -753,8 +747,7 @@ abline(v = Thresh_M_2019_HIS, lty = 2)
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/70-19/Table14.xlsx"
 destfile <- tempfile("Table14.xlsx")
 curl_download(url, destfile)
-M_2019_NHB <- read_excel(destfile, 
-                         range = "A4:G104",
+M_2019_NHB <- read_excel(destfile, range = "A4:G104",
                          col_names = c("age","qx","lx","dx","Lx","Tx","ex"))
 
 # Add rates
@@ -875,8 +868,7 @@ abline(v = Thresh_M_2019_NHB, lty = 2)
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/70-19/Table08.xlsx"
 destfile <- tempfile("Table08.xlsx")
 curl_download(url, destfile)
-M_2019_IND <- read_excel(destfile, 
-                         range = "A4:G104",
+M_2019_IND <- read_excel(destfile, range = "A4:G104",
                          col_names = c("age","qx","lx","dx","Lx","Tx","ex"))
 
 # Add rates
@@ -997,8 +989,7 @@ abline(v = Thresh_M_2019_IND, lty = 2)
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/70-19/Table11.xlsx"
 destfile <- tempfile("Table11.xlsx")
 curl_download(url, destfile)
-M_2019_API <- read_excel(destfile, 
-                         range = "A4:G104",
+M_2019_API <- read_excel(destfile, range = "A4:G104",
                          col_names = c("age","qx","lx","dx","Lx","Tx","ex"))
 
 # Add rates
@@ -1119,8 +1110,7 @@ abline(v = Thresh_M_2019_API, lty = 2)
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/70-19/Table17.xlsx"
 destfile <- tempfile("Table17.xlsx")
 curl_download(url, destfile)
-M_2019_NHW <- read_excel(destfile, 
-                         range = "A4:G104",
+M_2019_NHW <- read_excel(destfile, range = "A4:G104",
                          col_names = c("age","qx","lx","dx","Lx","Tx","ex"))
 
 # Add rates
@@ -1246,8 +1236,7 @@ abline(v = Thresh_M_2019_NHW, lty = 2)
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/71-01/Table06.xlsx"
 destfile <- tempfile("Table06.xlsx")
 curl_download(url, destfile)
-F_2020_HIS <- read_excel(destfile, 
-                         range = "A4:G104",
+F_2020_HIS <- read_excel(destfile, range = "A4:G104",
                          col_names = c("age","qx","lx","dx","Lx","Tx","ex"))
 
 # Add rates
@@ -1368,8 +1357,7 @@ abline(v = Thresh_F_2020_HIS, lty = 2)
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/71-01/Table15.xlsx"
 destfile <- tempfile("Table15.xlsx")
 curl_download(url, destfile)
-F_2020_NHB <- read_excel(destfile, 
-                         range = "A4:G104",
+F_2020_NHB <- read_excel(destfile, range = "A4:G104",
                          col_names = c("age","qx","lx","dx","Lx","Tx","ex"))
 
 # Add rates
@@ -1487,8 +1475,7 @@ abline(v = Thresh_F_2020_NHB, lty = 2)
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/71-01/Table09.xlsx"
 destfile <- tempfile("Table09.xlsx")
 curl_download(url, destfile)
-F_2020_IND <- read_excel(destfile, 
-                         range = "A4:G104",
+F_2020_IND <- read_excel(destfile, range = "A4:G104",
                          col_names = c("age","qx","lx","dx","Lx","Tx","ex"))
 
 # Add rates
@@ -1606,8 +1593,7 @@ abline(v = Thresh_F_2020_IND, lty = 2)
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/71-01/Table12.xlsx"
 destfile <- tempfile("Table12.xlsx")
 curl_download(url, destfile)
-F_2020_API <- read_excel(destfile, 
-                         range = "A4:G104",
+F_2020_API <- read_excel(destfile, range = "A4:G104",
                          col_names = c("age","qx","lx","dx","Lx","Tx","ex"))
 
 # Add rates
@@ -1726,8 +1712,7 @@ abline(v = Thresh_F_2020_API, lty = 2)
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/71-01/Table18.xlsx"
 destfile <- tempfile("Table18.xlsx")
 curl_download(url, destfile)
-F_2020_NHW <- read_excel(destfile, 
-                         range = "A4:G104",
+F_2020_NHW <- read_excel(destfile, range = "A4:G104",
                          col_names = c("age","qx","lx","dx","Lx","Tx","ex"))
 
 # Add rates
@@ -1849,8 +1834,7 @@ abline(v = Thresh_F_2020_NHW, lty = 2)
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/71-01/Table05.xlsx"
 destfile <- tempfile("Table05.xlsx")
 curl_download(url, destfile)
-M_2020_HIS <- read_excel(destfile, 
-                         range = "A4:G104",
+M_2020_HIS <- read_excel(destfile, range = "A4:G104",
                          col_names = c("age","qx","lx","dx","Lx","Tx","ex"))
 
 # Add rates
@@ -1970,8 +1954,7 @@ abline(v = Thresh_M_2020_HIS, lty = 2)
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/71-01/Table14.xlsx"
 destfile <- tempfile("Table14.xlsx")
 curl_download(url, destfile)
-M_2020_NHB <- read_excel(destfile, 
-                         range = "A4:G104",
+M_2020_NHB <- read_excel(destfile, range = "A4:G104",
                          col_names = c("age","qx","lx","dx","Lx","Tx","ex"))
 
 # Add rates
@@ -2094,8 +2077,7 @@ abline(v = Thresh_M_2020_NHB, lty = 2)
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/71-01/Table08.xlsx"
 destfile <- tempfile("Table08.xlsx")
 curl_download(url, destfile)
-M_2020_IND <- read_excel(destfile, 
-                         range = "A4:G104",
+M_2020_IND <- read_excel(destfile, range = "A4:G104",
                          col_names = c("age","qx","lx","dx","Lx","Tx","ex"))
 
 # Add rates
@@ -2216,8 +2198,7 @@ abline(v = Thresh_M_2020_IND, lty = 2)
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/71-01/Table11.xlsx"
 destfile <- tempfile("Table11.xlsx")
 curl_download(url, destfile)
-M_2020_API <- read_excel(destfile, 
-                         range = "A4:G104",
+M_2020_API <- read_excel(destfile, range = "A4:G104",
                          col_names = c("age","qx","lx","dx","Lx","Tx","ex"))
 
 # Add rates
@@ -2337,8 +2318,7 @@ abline(v = Thresh_M_2020_API, lty = 2)
 url <- "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/71-01/Table17.xlsx"
 destfile <- tempfile("Table17.xlsx")
 curl_download(url, destfile)
-M_2020_NHW <- read_excel(destfile, 
-                         range = "A4:G104",
+M_2020_NHW <- read_excel(destfile, range = "A4:G104",
                          col_names = c("age","qx","lx","dx","Lx","Tx","ex"))
 
 # Add rates

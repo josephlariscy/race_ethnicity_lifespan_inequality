@@ -328,22 +328,15 @@ p3 <- ggplot(F_offset_long, aes(fill = bar, color = bar, y = F_re, x = value)) +
     panel.grid.minor = element_blank(),
     panel.border = element_rect(colour = "black", fill = NA)) +
   annotate("segment", x = F_threshold[F_re=="NH AI/AN"], 
-           xend = F_threshold[F_re=="NH AI/AN"], 
-           y = 0, yend = "NH AI/AN") +
+           xend = F_threshold[F_re=="NH AI/AN"], y = 0, yend = "NH AI/AN") +
   annotate("segment", x = F_threshold[F_re=="NH white"], 
-           xend = F_threshold[F_re=="NH white"], 
-           y = 0, yend = "NH white") +
+           xend = F_threshold[F_re=="NH white"], y = 0, yend = "NH white") +
   annotate("segment", x = F_threshold[F_re=="NH black"], 
-           xend = F_threshold[F_re=="NH black"], 
-           y = 0, yend = "NH black") +
+           xend = F_threshold[F_re=="NH black"], y = 0, yend = "NH black") +
   annotate("segment", x = F_threshold[F_re=="Hispanic"], 
-           xend = F_threshold[F_re=="Hispanic"], 
-           y = 0, yend = "Hispanic") +
+           xend = F_threshold[F_re=="Hispanic"], y = 0, yend = "Hispanic") +
   annotate("segment", x = F_threshold[F_re=="NH Asian"], 
-           xend = F_threshold[F_re=="NH Asian"], 
-           y = 0, yend = "NH Asian") +
-  annotate("text", x = -Inf, y = Inf, hjust = -0.2, vjust = 1.8, 
-           label = "Females", size = 6, fontface = "bold", family = "serif")
+           xend = F_threshold[F_re=="NH Asian"], y = 0, yend = "NH Asian")
 
 p3
 
@@ -427,33 +420,26 @@ p4 <- ggplot(M_offset_long, aes(fill = bar, color = bar, y = M_re, x = value)) +
     panel.grid.minor = element_blank(),
     panel.border = element_rect(colour = "black", fill = NA)) +
   annotate("segment", x = M_threshold[M_re=="NH AI/AN"], 
-           xend = M_threshold[M_re=="NH AI/AN"], 
-           y = 0, yend = "NH AI/AN") +
+           xend = M_threshold[M_re=="NH AI/AN"], y = 0, yend = "NH AI/AN") +
   annotate("segment", x = M_threshold[M_re=="NH white"], 
-           xend = M_threshold[M_re=="NH white"], 
-           y = 0, yend = "NH white") +
+           xend = M_threshold[M_re=="NH white"], y = 0, yend = "NH white") +
   annotate("segment", x = M_threshold[M_re=="NH black"], 
-           xend = M_threshold[M_re=="NH black"], 
-           y = 0, yend = "NH black") +
+           xend = M_threshold[M_re=="NH black"], y = 0, yend = "NH black") +
   annotate("segment", x = M_threshold[M_re=="Hispanic"], 
-           xend = M_threshold[M_re=="Hispanic"], 
-           y = 0, yend = "Hispanic") +
+           xend = M_threshold[M_re=="Hispanic"], y = 0, yend = "Hispanic") +
   annotate("segment", x = M_threshold[M_re=="NH Asian"], 
-           xend = M_threshold[M_re=="NH Asian"], 
-           y = 0, yend = "NH Asian") +
-  annotate("text", x = -Inf, y = Inf, hjust = -0.2, vjust = 1.8, 
-           label = "Males", size = 6, fontface = "bold", family = "serif")
+           xend = M_threshold[M_re=="NH Asian"], y = 0, yend = "NH Asian")
 
 
 windows(width = 6, height = 8)
 figure4 <- ggarrange(p3, p4,
-                    #labels = c("Women", "Men"),
-                    #hjust = c(-1.5, -2.5),
-                    #vjust = c(3.5, 3.5),
+                    labels = c("Women", "Men"),
+                    hjust = c(-2, -3.5),
+                    vjust = c(3.5, 3.5),
                     ncol = 1, nrow = 2,
                     spacing = 1,
                     font.label = list(family = "serif", size = 16))
 figure4
 ggsave("C:/Users/jlariscy/Dropbox/RE disparities in e-dagger/analysis/race_ethnicity_lifespan_inequality/tables and figures/figure4.png", bg = "white")
-   # bg = "white" removed a thin grey line between the two plots")
+   # bg = "white" removed a thin grey line between the two plots)
 
